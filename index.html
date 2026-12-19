@@ -1,0 +1,2809 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>شفاء | Shifa - الدليل الدوائي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* Design tokens: dark black & blue aesthetic */
+    :root {
+      --bg: #05070a;
+      --surface: #0b1120;
+      --surface-2: #111a2e;
+      --border: #1e293b;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --accent: #38bdf8;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: radial-gradient(circle at top, rgba(59, 130, 246, 0.12), transparent 45%), var(--bg);
+      color: var(--text);
+      font-family: 'Cairo', 'Inter', system-ui, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Top header: brand + language toggle only */
+    header {
+      background: rgba(11, 17, 32, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+    }
+    .brand-art {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, #0f172a, #172554);
+      border: 1px solid rgba(59, 130, 246, 0.5);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .brand-title { font-size: 1.18rem; font-weight: 800; display: block; }
+    .brand-sub { font-size: 0.78rem; color: var(--accent); display: block; }
+    .lang-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--primary);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 11px;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+    .lang-btn:hover { background: rgba(59, 130, 246, 0.25); }
+
+    /* Main content with bottom padding to clear fixed nav */
+    main {
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 22px 16px 96px;
+      flex: 1;
+    }
+    .section { display: none; }
+    .section.active { display: block; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero {
+      text-align: center;
+      padding: 34px 20px;
+      background: linear-gradient(160deg, rgba(23, 37, 84, 0.45), var(--surface));
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      margin-bottom: 20px;
+    }
+    .hero h1 { font-size: clamp(1.65rem, 4vw, 2.4rem); font-weight: 800; margin-bottom: 8px; }
+    .hero h1 span { color: var(--primary); }
+    .hero p { color: var(--text-muted); max-width: 660px; margin: 0 auto 20px; }
+
+    .search-box {
+      max-width: 620px;
+      margin: 0 auto;
+      display: flex;
+      gap: 8px;
+      background: var(--bg);
+      padding: 8px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+    .search-box input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      font-family: inherit;
+      padding: 8px 12px;
+      outline: none;
+      min-width: 0;
+    }
+
+    .btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+    .btn:hover { background: var(--primary-hover); }
+    .btn-ghost {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 11px;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-ghost.active {
+      border-color: var(--primary);
+      background: rgba(59, 130, 246, 0.22);
+      color: #fff;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: minmax(180px, 320px);
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .stat-card, .quick-card, .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+    .stat-card { text-align: center; }
+    .stat-num { font-size: 1.8rem; font-weight: 800; color: var(--accent); }
+    .stat-label { color: var(--text-muted); font-size: 0.92rem; }
+
+    .quick-card {
+      aspect-ratio: 1 / 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 8px;
+      padding: 16px;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+    .quick-card:hover { border-color: var(--primary); transform: translateY(-2px); }
+    .quick-card .icon { font-size: 2rem; line-height: 1; }
+    .quick-card h3 { font-size: 1.02rem; }
+    .quick-card p { color: var(--text-muted); font-size: 0.82rem; line-height: 1.4; }
+
+    @media (max-width: 520px) {
+      .quick-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .quick-card { padding: 14px; border-radius: 18px; }
+    }
+
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .tool-switcher { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 14px;
+    }
+    .cat-square {
+      aspect-ratio: 1 / 1;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+    .cat-square:hover { border-color: var(--primary); transform: translateY(-2px); }
+    .cat-icon { font-size: 2rem; }
+    .cat-name { font-weight: 700; font-size: 0.94rem; }
+    .cat-count {
+      font-size: 0.78rem;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.14);
+      padding: 2px 10px;
+      border-radius: 99px;
+    }
+
+    .filter-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+    .filter-bar input, .filter-bar select, .form-group input, .form-group select {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-family: inherit;
+      width: 100%;
+    }
+    .filter-bar input { flex: 1; min-width: 220px; width: auto; }
+
+    .drugs-grid, .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 14px;
+    }
+    .drug-card, .compare-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      cursor: pointer;
+      position: relative;
+      transition: 0.2s ease;
+    }
+    .drug-card:hover { border-color: var(--primary); }
+    .drug-head { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; padding-inline-end: 30px; }
+    .drug-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: rgba(59, 130, 246, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+    .drug-badge img { width: 100%; height: 100%; object-fit: cover; }
+    .drug-name { font-weight: 800; font-size: 1.03rem; }
+    .drug-sci { color: var(--accent); font-size: 0.84rem; margin: 4px 0 10px; }
+    .drug-tag {
+      font-size: 0.75rem;
+      background: rgba(59, 130, 246, 0.16);
+      color: #93c5fd;
+      padding: 3px 9px;
+      border-radius: 99px;
+    }
+    .fav-toggle {
+      position: absolute;
+      top: 10px;
+      inset-inline-end: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+    .fav-toggle.saved { color: #facc15; border-color: #facc15; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .form-group label { display: block; font-size: 0.86rem; color: var(--text-muted); margin-bottom: 6px; }
+    .compare-row { padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
+    .compare-row strong { display: block; color: var(--text-muted); font-size: 0.78rem; }
+    .result-box, .detail-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 12px;
+    }
+    .detail-item strong { display: block; color: var(--accent); font-size: 0.82rem; margin-bottom: 4px; }
+    .chip {
+      display: inline-block;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 99px;
+      margin: 3px;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .chip:hover { border-color: var(--primary); }
+
+    .alert { padding: 12px 14px; border-radius: 12px; margin-top: 12px; font-size: 0.9rem; }
+    .alert-danger { background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.45); color: #fecaca; }
+    .alert-warning { background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.45); color: #fde68a; }
+    .alert-success { background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.45); color: #a7f3d0; }
+
+    /* Footer sits above fixed bottom bar */
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      text-align: center;
+      padding: 18px 16px 92px;
+      color: var(--text-muted);
+    }
+    .credit { color: var(--accent); font-weight: 800; margin-top: 4px; }
+    .empty { text-align: center; color: var(--text-muted); padding: 32px; grid-column: 1 / -1; }
+
+    /* Fixed bottom navigation bar */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      inset-inline: 0;
+      z-index: 300;
+      background: rgba(10, 14, 26, 0.96);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+    }
+    .bottom-nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 4px;
+    }
+    .bottom-nav .tab-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 6px 4px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 700;
+      line-height: 1.15;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+    .bottom-nav .tab-btn svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+    }
+    .bottom-nav .tab-btn.active {
+      color: #fff;
+      background: rgba(59, 130, 246, 0.2);
+      border-color: rgba(59, 130, 246, 0.5);
+    }
+
+    /* Drug detail modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 400;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      max-width: 580px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 22px;
+      position: relative;
+    }
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      inset-inline-end: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a class="brand" href="#home" onclick="switchTab('home'); return false;">
+        <div class="brand-art" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 36 36" fill="none">
+            <circle cx="18" cy="18" r="15" stroke="#38bdf8" stroke-width="2" fill="rgba(59,130,246,0.16)"/>
+            <path d="M18 10V26M10 18H26" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="27" cy="9" r="3" fill="#3b82f6"/>
+          </svg>
+        </div>
+        <div>
+          <span class="brand-title" data-i18n="brandTitle">شفاء | Shifa - الدليل الدوائي</span>
+          <span class="brand-sub" data-i18n="brandSub">مرجع دوائي ثنائي اللغة</span>
+        </div>
+      </a>
+      <button class="lang-btn" id="langBtn" onclick="toggleLang()">EN</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Home Section -->
+    <section id="sec-home" class="section active">
+      <div class="hero">
+        <h1><span data-i18n="heroTitle1">شفاء</span> — <span style="color:#fff" data-i18n="heroTitle2">الدليل الدوائي</span></h1>
+        <p data-i18n="heroDesc">مرجع دوائي سريع باللغتين العربية والإنجليزية للصيادلة والطلاب: بحث فوري، تصنيفات علاجية، مقارنة البدائل، حاسبة جرعات الأطفال، وفحص التداخلات الدوائية.</p>
+        <div class="search-box">
+          <input type="text" id="homeSearch" placeholder="ابحث بالاسم التجاري أو العلمي..." data-i18n-placeholder="searchPlaceholder" onkeydown="if(event.key==='Enter') goHomeSearch()">
+          <button class="btn" onclick="goHomeSearch()" data-i18n="searchBtn">بحث</button>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-num" id="statDrugs">0</div>
+          <div class="stat-label" data-i18n="statDrugsLabel">دواءً مسجلاً</div>
+        </div>
+      </div>
+
+      <div class="quick-grid">
+        <div class="quick-card" onclick="switchTab('drugs')">
+          <span class="icon">💊</span>
+          <h3 data-i18n="qDrugsTitle">البحث والأدوية</h3>
+          <p data-i18n="qDrugsDesc">استعرض جميع الأدوية مع الجرعة والآلية والترياق.</p>
+        </div>
+        <div class="quick-card" onclick="switchTab('categories')">
+          <span class="icon">🗂️</span>
+          <h3 data-i18n="qCatsTitle">التصنيفات المربعة</h3>
+          <p data-i18n="qCatsDesc">9 مجموعات علاجية بأشكال صيدلانية واضحة.</p>
+        </div>
+        <div class="quick-card" onclick="openTool('compare')">
+          <span class="icon">⚖️</span>
+          <h3 data-i18n="qCompTitle">المقارنة والبدائل</h3>
+          <p data-i18n="qCompDesc">قارن بين دواءين جنباً إلى جنب.</p>
+        </div>
+        <div class="quick-card" onclick="openTool('pediatric')">
+          <span class="icon">👶</span>
+          <h3 data-i18n="qPedTitle">حاسبة جرعات الأطفال</h3>
+          <p data-i18n="qPedDesc">احسب الجرعة حسب الوزن والعمر والتركيز.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Drugs Section -->
+    <section id="sec-drugs" class="section">
+      <div class="sec-head">
+        <h2 data-i18n="navDrugsFull">البحث والأدوية</h2>
+        <span id="drugsCountBadge" style="color:var(--accent);font-weight:700;"></span>
+      </div>
+      <div class="filter-bar">
+        <input type="text" id="drugSearch" placeholder="ابحث بالاسم التجاري أو العلمي..." data-i18n-placeholder="searchPlaceholder" oninput="renderDrugs()">
+        <select id="catFilter" onchange="renderDrugs()"></select>
+      </div>
+      <div class="drugs-grid" id="drugsGrid"></div>
+    </section>
+
+    <!-- Categories Section -->
+    <section id="sec-categories" class="section">
+      <div class="sec-head"><h2 data-i18n="navCatsFull">التصنيفات</h2></div>
+      <div class="cat-grid" id="catGrid"></div>
+    </section>
+
+    <!-- Interactions Section -->
+    <section id="sec-interactions" class="section">
+      <div class="sec-head"><h2 data-i18n="navInterFull">فاحص التداخلات الدوائية</h2></div>
+      <div class="panel">
+        <div class="form-grid">
+          <div class="form-group"><label data-i18n="interDrug1">الدواء الأول</label><select id="interA"></select></div>
+          <div class="form-group"><label data-i18n="interDrug2">الدواء الثاني</label><select id="interB"></select></div>
+        </div>
+        <button class="btn" onclick="checkInteraction()" data-i18n="interCheckBtn">فحص التداخل</button>
+        <div id="interResult"></div>
+      </div>
+    </section>
+
+    <!-- Tools Section (Pediatric + Compare) -->
+    <section id="sec-tools" class="section">
+      <div class="sec-head"><h2 data-i18n="navToolsFull">الأدوات السريرية</h2></div>
+      <div class="tool-switcher">
+        <button class="btn-ghost active" id="btnToolPed" onclick="openTool('pediatric')" data-i18n="toolPed">حاسبة جرعات الأطفال</button>
+        <button class="btn-ghost" id="btnToolComp" onclick="openTool('compare')" data-i18n="toolComp">المقارنة والبدائل</button>
+      </div>
+
+      <div id="tool-pediatric" class="panel">
+        <div class="form-grid">
+          <div class="form-group">
+            <label data-i18n="pedDrug">الدواء</label>
+            <select id="pedDrug" onchange="updatePedConc()">
+              <option value="paracetamol">Paracetamol</option>
+              <option value="ibuprofen">Ibuprofen</option>
+              <option value="amoxicillin">Amoxicillin</option>
+              <option value="azithromycin">Azithromycin</option>
+              <option value="cefuroxime">Cefuroxime</option>
+            </select>
+          </div>
+          <div class="form-group"><label data-i18n="pedWeight">وزن الطفل (كغم)</label><input type="number" id="pedWeight" min="1" max="80" step="0.5" placeholder="12"></div>
+          <div class="form-group"><label data-i18n="pedAge">عمر الطفل (بالأشهر)</label><input type="number" id="pedAge" min="1" max="216" step="1" placeholder="24"></div>
+          <div class="form-group"><label data-i18n="pedConc">تركيز الشراب</label><select id="pedConc"></select></div>
+        </div>
+        <button class="btn" onclick="calcPediatric()" data-i18n="pedCalcBtn">احسب الجرعة</button>
+        <div id="pedResult"></div>
+        <div class="alert alert-warning" style="margin-top:16px;" data-i18n="pedDisclaimer">⚠️ هذه الحاسبة للإرشاد التعليمي فقط. يُرجى دائماً التحقق من الطبيب المختص أو النشرة الداخلية.</div>
+      </div>
+
+      <div id="tool-compare" class="panel" style="display:none;">
+        <div class="form-grid">
+          <div class="form-group"><label data-i18n="compDrug1">الدواء الأول</label><select id="compA" onchange="renderCompare()"></select></div>
+          <div class="form-group"><label data-i18n="compDrug2">الدواء الثاني</label><select id="compB" onchange="renderCompare()"></select></div>
+        </div>
+        <div id="compareResult"></div>
+      </div>
+    </section>
+
+    <!-- Favorites Section -->
+    <section id="sec-favorites" class="section">
+      <div class="sec-head"><h2 data-i18n="navFavFull">المحفوظات</h2></div>
+      <div class="drugs-grid" id="favGrid"></div>
+    </section>
+  </main>
+
+  <!-- Drug Detail Modal -->
+  <div class="modal-backdrop" id="drugModal" onclick="if(event.target===this) closeModal()">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal()" aria-label="Close">×</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- Footer above fixed bottom bar -->
+  <footer>
+    <div data-i18n="footerNote">شفاء — الدليل الدوائي المرجعي للطلاب والصيادلة</div>
+    <div class="credit" data-i18n="creditText">عمل الطالبة سجى الهدايات</div>
+  </footer>
+
+  <!-- Fixed Bottom Navigation Bar -->
+  <nav class="bottom-nav" aria-label="Bottom Navigation">
+    <div class="bottom-nav-inner">
+      <button class="tab-btn active" data-tab="home" onclick="switchTab('home')">
+        <svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>
+        <span data-i18n="navHome">الرئيسية</span>
+      </button>
+      <button class="tab-btn" data-tab="drugs" onclick="switchTab('drugs')">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span data-i18n="navSearch">بحث</span>
+      </button>
+      <button class="tab-btn" data-tab="categories" onclick="switchTab('categories')">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        <span data-i18n="navCats">التصنيفات</span>
+      </button>
+      <button class="tab-btn" data-tab="interactions" onclick="switchTab('interactions')">
+        <svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/></svg>
+        <span data-i18n="navInter">التداخلات</span>
+      </button>
+      <button class="tab-btn" data-tab="tools" onclick="switchTab('tools')">
+        <svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M9 6h6M9 11h2M13 11h2M9 15h2M13 15h2M9 19h6"/></svg>
+        <span data-i18n="navTools">الأدوات</span>
+      </button>
+      <button class="tab-btn" data-tab="favorites" onclick="switchTab('favorites')">
+        <svg viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.3.9-4.6 4.5 1.1 6.3L12 17.4 6.4 20.4l1.1-6.3L2.9 9.6l6.3-.9L12 3z"/></svg>
+        <span data-i18n="navFav">المحفوظات</span>
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    // Drug database including Batch 4 medications and optional imageUrl support
+    window.SHIFA_DRUGS = [
+      ["Clexane 8000", "Enoxaparin 80 mg", "anticoag", "inj", "80 mg تحت الجلد كل 12 ساعة حسب الوزن", "LMWH يثبط Factor Xa", "NSAIDs، الوارفارين", "Protamine Sulfate", ""],
+      ["Clexane 6000", "Enoxaparin 60 mg", "anticoag", "inj", "60 mg تحت الجلد حسب البروتوكول", "LMWH يثبط Factor Xa", "NSAIDs، الوارفارين", "Protamine Sulfate", ""],
+      ["Clexane 4000", "Enoxaparin 40 mg", "anticoag", "inj", "40 mg مرة يومياً SC للوقاية", "LMWH يثبط Factor Xa", "NSAIDs، الوارفارين", "Protamine Sulfate", ""],
+      ["Innohep 10000", "Tinzaparin 10,000 IU", "anticoag", "inj", "175 وحدة/كغم مرة يومياً SC", "LMWH مضاد للتخثر", "NSAIDs", "Protamine Sulfate", ""],
+      ["Innohep 14000", "Tinzaparin 14,000 IU", "anticoag", "inj", "مرة يومياً SC حسب الوزن", "LMWH مضاد للتخثر", "NSAIDs", "Protamine Sulfate", ""],
+      ["Pradaxa 110", "Dabigatran 110 mg", "anticoag", "cap", "110 mg مرتين يومياً", "مثبط مباشر للثرومبين", "Verapamil، Ketoconazole", "Idarucizumab", ""],
+      ["Pradaxa 150", "Dabigatran 150 mg", "anticoag", "cap", "150 mg مرتين يومياً", "مثبط مباشر للثرومبين", "Verapamil، Rifampin", "Idarucizumab", ""],
+      ["Xarelto 10", "Rivaroxaban 10 mg", "anticoag", "tab", "10 mg مرة يومياً", "مثبط Factor Xa", "Ketoconazole، NSAIDs", "Andexanet alfa", ""],
+      ["Xarelto 15", "Rivaroxaban 15 mg", "anticoag", "tab", "15 mg مع الطعام", "مثبط Factor Xa", "Rifampin، NSAIDs", "Andexanet alfa", ""],
+      ["Xarelto 20", "Rivaroxaban 20 mg", "anticoag", "tab", "20 mg مرة يومياً مع الوجبة", "مثبط Factor Xa", "Ketoconazole، NSAIDs", "Andexanet alfa", ""],
+      ["Warfarin 5", "Warfarin 5 mg", "anticoag", "tab", "تُعاير حسب INR", "مضاد فيتامين K", "Aspirin، Metronidazole، Miconazole", "Vitamin K", ""],
+      ["Brilinta 90", "Ticagrelor 90 mg", "anticoag", "tab", "90 mg مرتين يومياً", "مثبط P2Y12 عكسي", "Simvastatin (>40mg)", "", ""],
+      ["Plavix 75", "Clopidogrel 75 mg", "anticoag", "tab", "75 mg مرة يومياً", "مثبط P2Y12", "Esomeprazole، Omeprazole", "", ""],
+      ["Persantin 75", "Dipyridamole 75 mg", "anticoag", "tab", "75–100 mg ثلاث مرات يومياً", "موسع وعائي ومضاد للصفيحات", "Adenosine", "", ""],
+      ["B.Aspirin", "Aspirin 100 mg", "anticoag", "tab", "75–100 mg بعد الأكل", "مثبط COX-1", "Warfarin، Ibuprofen", "", ""],
+      ["Concor 5", "Bisoprolol 5 mg", "cardio", "tab", "2.5–10 mg صباحاً", "حاصر Beta-1 انتقائي", "Verapamil، Digoxin", "Glucagon", ""],
+      ["Concor 10", "Bisoprolol 10 mg", "cardio", "tab", "حتى 10 mg صباحاً", "حاصر Beta-1 انتقائي", "Verapamil، Diltiazem", "Glucagon", ""],
+      ["Diovan 160", "Valsartan 160 mg", "cardio", "tab", "80–320 mg مرة يومياً", "ARB للضغط والقلب", "NSAIDs، Lithium", "", ""],
+      ["Blopress 16", "Candesartan 16 mg", "cardio", "tab", "8–32 mg مرة يومياً", "ARB للضغط والقلب", "NSAIDs، Lithium", "", ""],
+      ["Cardura 4", "Doxazosin 4 mg", "cardio", "tab", "1–8 mg مساءً", "حاصر Alpha-1", "PDE5 inhibitors", "", ""],
+      ["Vastarel MR", "Trimetazidine 35 mg", "cardio", "tab", "35 mg مرتين يومياً مع الطعام", "محسّن استقلاب القلب", "مضادات باركنسون", "", ""],
+      ["Co Diovan", "Valsartan + HCTZ", "cardio", "tab", "قرص واحد صباحاً", "ARB + مدر ثيازيدي", "Lithium، NSAIDs", "", ""],
+      ["Nebilet 5", "Nebivolol 5 mg", "cardio", "tab", "5 mg مرة يومياً", "حاصر Beta-1 موسع للأوعية", "Verapamil، Diltiazem", "Glucagon", ""],
+      ["Lowvasc 5", "Amlodipine 5 mg", "cardio", "tab", "5–10 mg مرة يومياً", "حاصر قنوات الكالسيوم", "Simvastatin", "", ""],
+      ["Dilatrend 6.25", "Carvedilol 6.25 mg", "cardio", "tab", "مرتين يومياً مع الطعام", "حاصر Beta/Alpha-1", "Digoxin، Verapamil", "Glucagon", ""],
+      ["Dilatrend 25", "Carvedilol 25 mg", "cardio", "tab", "حتى 25 mg مرتين يومياً", "حاصر Beta/Alpha-1", "Digoxin، Amiodarone", "Glucagon", ""],
+      ["Hypoten 50", "Atenolol 50 mg", "cardio", "tab", "50–100 mg مرة يومياً", "حاصر Beta-1", "Verapamil، Insulin", "Glucagon", ""],
+      ["Lopressor 100", "Metoprolol 100 mg", "cardio", "tab", "100–200 mg يومياً", "حاصر Beta-1", "Verapamil، Fluoxetine", "Glucagon", ""],
+      ["Inderal 10", "Propranolol 10 mg", "cardio", "tab", "10–40 mg حسب الحاجة", "حاصر Beta غير انتقائي", "Insulin، Verapamil", "Glucagon", ""],
+      ["Inderal 40", "Propranolol 40 mg", "cardio", "tab", "40–160 mg يومياً", "حاصر Beta غير انتقائي", "Insulin، Digoxin", "Glucagon", ""],
+      ["Dilzem 60", "Diltiazem 60 mg", "cardio", "tab", "60 mg ثلاث مرات يومياً", "حاصر قنوات الكالسيوم", "Beta-blockers، Digoxin", "Calcium Gluconate", ""],
+      ["Dilzem 90", "Diltiazem 90 mg", "cardio", "tab", "90 mg حسب الوصفة", "حاصر قنوات الكالسيوم", "Beta-blockers، Statins", "Calcium Gluconate", ""],
+      ["Isoptin 240", "Verapamil 240 mg", "cardio", "tab", "240 mg مرة يومياً", "حاصر قنوات الكالسيوم", "Digoxin، Dabigatran", "Calcium Gluconate", ""],
+      ["Isordil 5", "Isosorbide Dinitrate", "cardio", "tab", "5–10 mg تحت اللسان/فموي", "نترات موسعة للشرايين", "Sildenafil/Tadalafil", "", ""],
+      ["Ranexa 500", "Ranolazine 500 mg", "cardio", "tab", "500 mg مرتين يومياً", "مثبط تيار الصوديوم المتأخر", "Ketoconazole، Diltiazem", "", ""],
+      ["Angiotec 10", "Enalapril 10 mg", "cardio", "tab", "5–40 mg يومياً", "مثبط ACE", "Spironolactone، NSAIDs", "", ""],
+      ["Aldomet 250", "Methyldopa 250 mg", "cardio", "tab", "250 mg مرتين إلى 3 مرات", "ناهض Alpha-2 مركزي", "Iron، Lithium", "", ""],
+      ["Cordarone 200", "Amiodarone 200 mg", "cardio", "tab", "حسب البروتوكول القلبي", "مضاد لا نظمية Class III", "Warfarin، Digoxin", "", ""],
+      ["Digoxin 0.25", "Digoxin 0.25 mg", "cardio", "tab", "0.125–0.25 mg يومياً", "غليكوزيد قلبي", "Furosemide، Amiodarone", "Digoxin Immune Fab", ""],
+      ["Lasix 40", "Furosemide 40 mg", "cardio", "tab", "20–80 mg صباحاً", "مدر عروي", "Digoxin، NSAIDs", "", ""],
+      ["Aldactone 25", "Spironolactone 25 mg", "cardio", "tab", "25–100 mg يومياً", "مدر حافظ للبوتاسيوم", "Enalapril، ARBs", "", ""],
+      ["Aldactone 50", "Spironolactone 50 mg", "cardio", "tab", "50–200 mg يومياً", "مدر حافظ للبوتاسيوم", "Enalapril، NSAIDs", "", ""],
+      ["Entresto 50", "Sacubitril/Valsartan 50", "cardio", "tab", "مرتين يومياً", "ARNI لقصور القلب", "ACE inhibitors", "", ""],
+      ["Entresto 100", "Sacubitril/Valsartan 100", "cardio", "tab", "مرتين يومياً", "ARNI لقصور القلب", "ACE inhibitors", "", ""],
+      ["Entresto 200", "Sacubitril/Valsartan 200", "cardio", "tab", "مرتين يومياً", "ARNI لقصور القلب", "ACE inhibitors", "", ""],
+      ["Lipitor 40mg", "Atorvastatin 40 mg", "cardio", "tab", "10–80 mg مساءً", "مثبط HMG-CoA", "Clarithromycin", "", ""],
+      ["Trigless 200", "Fenofibrate 200 mg", "cardio", "cap", "200 mg مع الطعام", "فايبرات للدهون الثلاثية", "Statins، Warfarin", "", ""],
+      ["Divinus 10", "Needs verification", "cardio", "tab", "حسب الوصفة", "تحتاج مراجعة علمية", "—", "", ""],
+      ["Glucophage 850", "Metformin 850 mg", "diabetes", "tab", "مع الطعام", "بيغوانيد", "Contrast، Alcohol", "", ""],
+      ["Galvus 50", "Vildagliptin 50 mg", "diabetes", "tab", "50 mg مرة أو مرتين", "مثبط DPP-4", "ACE inhibitors", "", ""],
+      ["Amaryl 2", "Glimepiride 2 mg", "diabetes", "tab", "قبل الإفطار", "سلفونيل يوريا", "Beta-blockers", "Dextrose", ""],
+      ["Amaryl 4", "Glimepiride 4 mg", "diabetes", "tab", "قبل الإفطار", "سلفونيل يوريا", "Beta-blockers", "Dextrose", ""],
+      ["Jardiance 25", "Empagliflozin 25 mg", "diabetes", "tab", "صباحاً", "مثبط SGLT2", "Diuretics، Insulin", "", ""],
+      ["Trajenta 5", "Linagliptin 5 mg", "diabetes", "tab", "5 mg مرة يومياً", "مثبط DPP-4", "Rifampin", "", ""],
+      ["Thyroxin 50", "Levothyroxine 50 mcg", "diabetes", "tab", "على معدة فارغة", "هرمون درقي T4", "Iron، Calcium", "", ""],
+      ["Thyroxin 100", "Levothyroxine 100 mcg", "diabetes", "tab", "على معدة فارغة", "هرمون درقي T4", "Iron، Calcium", "", ""],
+      ["Neomercazole 5", "Carbimazole 5 mg", "diabetes", "tab", "حسب الطبيب", "مضاد للدرقية", "Warfarin، Clozapine", "", ""],
+      ["Dostinex", "Cabergoline 0.5 mg", "diabetes", "tab", "حسب البروتوكول", "ناهض الدوبامين", "مضادات الذهان", "", ""],
+      ["H.cortison 20", "Hydrocortisone 20 mg", "diabetes", "tab", "مقسمة مع الطعام", "كورتيكوستيرويد", "NSAIDs، Warfarin", "", ""],
+      ["Sustanon 250", "Testosterone 250 mg", "diabetes", "inj", "حقن عضلي حسب الجدول", "تستوستيرون تعويضي", "Warfarin، Insulin", "", ""],
+      ["Minirin 120", "Desmopressin 120 mcg", "diabetes", "tab", "تحت اللسان", "نظير الفازوبريسين", "SSRIs، Carbamazepine", "", ""],
+      ["Prednisolone 5", "Prednisolone 5 mg", "diabetes", "tab", "مع الطعام", "كورتيكوستيرويد", "NSAIDs، Warfarin", "", ""],
+      ["Decadron 0.5", "Dexamethasone 0.5 mg", "diabetes", "tab", "حسب الوصفة", "كورتيكوستيرويد", "NSAIDs، Warfarin", "", ""],
+      ["Depo Medrol inj", "Methylprednisolone", "diabetes", "inj", "حقن عضلي/مفصلي", "كورتيكوستيرويد", "NSAIDs", "", ""],
+      ["Nexium 40", "Esomeprazole 40 mg", "gi", "tab", "قبل الإفطار", "مثبط PPI", "Clopidogrel", "", ""],
+      ["Famodar 40", "Famotidine 40 mg", "gi", "tab", "20–40 mg يومياً", "حاصر H2", "Dasatinib", "", ""],
+      ["Lansoprazole", "Lansoprazole 30 mg", "gi", "cap", "قبل الأكل", "مثبط PPI", "Clopidogrel", "", ""],
+      ["Librax", "Chlordiazepoxide/Clidinium", "gi", "cap", "حسب الوصفة", "مهدئ ومضاد تقلص", "Alcohol، Sedatives", "Flumazenil", ""],
+      ["Buscopan", "Hyoscine", "gi", "tab", "للمغص", "مضاد كوليني", "مضادات الكولين", "", ""],
+      ["Duspatalin 135", "Mebeverine 135 mg", "gi", "tab", "135 mg ثلاث مرات قبل الأكل", "مضاد تقلص القولون", "—", "", ""],
+      ["Deflat tab.", "Simethicone", "gi", "tab", "بعد الوجبات", "طارد للغازات", "Levothyroxine", "", ""],
+      ["URSA 250", "Ursodeoxycholic Acid", "gi", "cap", "مع الطعام", "حمض صفراوي", "Cholestyramine", "", ""],
+      ["Motilium 10", "Domperidone 10 mg", "gi", "tab", "قبل الأكل", "محفز حركية المعدة", "أدوية إطالة QT", "", ""],
+      ["Lactulose syr", "Lactulose Syrup", "gi", "syr", "15–30 ml يومياً", "ملين أسموزي", "مضادات الحموضة", "", ""],
+      ["Creon", "Pancreatin", "gi", "cap", "مع الوجبات", "إنزيمات هضمية", "Acarbose", "", ""],
+      ["Asacol 800", "Mesalazine 800 mg", "gi", "tab", "للقولون", "5-ASA", "NSAIDs", "", ""],
+      ["Pentasa 1 g tab", "Mesalazine 1 g", "gi", "tab", "للقولون", "5-ASA", "NSAIDs", "", ""],
+      ["Floratil cap.", "S. boulardii", "gi", "cap", "للإسهال", "بروبيوتيك", "مضادات الفطريات", "", ""],
+      ["Daktarin O/gel", "Miconazole Oral Gel", "antiinfect", "syr", "بعد الطعام للفم", "مضاد فطريات", "Warfarin", "", ""],
+      ["Flagyl tab", "Metronidazole 500 mg", "antiinfect", "tab", "كل 8 ساعات مع الطعام", "مضاد لاهوائي", "Warfarin، Alcohol", "", ""],
+      ["Amoxil 500", "Amoxicillin 500 mg", "antiinfect", "cap", "كل 8–12 ساعة", "بنسلين", "Warfarin", "", ""],
+      ["Zinnat 500", "Cefuroxime 500 mg", "antiinfect", "tab", "كل 12 ساعة", "سيفالوسبورين جيل 2", "مضادات الحموضة", "", ""],
+      ["Klacid 500", "Clarithromycin 500 mg", "antiinfect", "tab", "كل 12 ساعة", "ماكروليد", "Statins، Colchicine", "", ""],
+      ["Tavanic 500", "Levofloxacin 500 mg", "antiinfect", "tab", "مرة يومياً", "فلوروكينولون", "Iron، Calcium", "", ""],
+      ["Doxydar 100", "Doxycycline 100 mg", "antiinfect", "cap", "كل 12–24 ساعة", "تتراسيكلين", "Calcium، Iron", "", ""],
+      ["Balkatrin tab", "TMP/SMX", "antiinfect", "tab", "مع الماء", "سلفوناميد", "Warfarin، Methotrexate", "", ""],
+      ["Brufen 400", "Ibuprofen 400 mg", "pain", "tab", "كل 6–8 ساعات بعد الأكل", "NSAID", "Warfarin، Methotrexate", "", ""],
+      ["Diclogesic tab", "Diclofenac", "pain", "tab", "بعد الطعام", "NSAID", "Warfarin، Lithium", "", ""],
+      ["Myogesic", "Orphenadrine/Paracetamol", "pain", "tab", "حسب الوصفة", "مرخٍ عضلي + مسكن", "Alcohol، Sedatives", "N-acetylcysteine", ""],
+      ["Revanin tab", "Paracetamol 500 mg", "pain", "tab", "كل 4–6 ساعات (حد 4g)", "مسكن وخافض حرارة", "Alcohol", "N-acetylcysteine", ""],
+      ["Zyloric 100", "Allopurinol 100 mg", "pain", "tab", "بعد الطعام", "مثبط Xanthine oxidase", "Azathioprine", "", ""],
+      ["Colchicine", "Colchicine 0.5 mg", "pain", "tab", "للنقرس", "مضاد التهاب النقرس", "Clarithromycin", "", ""],
+      ["Fosamax 70", "Alendronate 70 mg", "pain", "tab", "مرة أسبوعياً صباحاً", "بايفوسفونيت", "Calcium، Iron", "", ""],
+      ["Saroten 50", "Amitriptyline 50 mg", "cns", "tab", "مساءً", "مضاد اكتئاب TCA", "MAOIs، SSRIs", "Sodium Bicarbonate", ""],
+      ["Tegretol 200", "Carbamazepine 200 mg", "cns", "tab", "للصرع", "مثبت غشاء عصبي", "Warfarin، DOACs", "", ""],
+      ["Neurontin 300", "Gabapentin 300 mg", "cns", "cap", "للألم العصبي", "غابابنتينويد", "Opioids", "", ""],
+      ["Modrex 25", "Hydroxyzine 25 mg", "cns", "tab", "عند اللزوم", "مضاد هيستامين مهدئ", "أدوية إطالة QT", "", ""],
+      ["Stugeron 75", "Cinnarizine 75 mg", "cns", "tab", "مرة يومياً للدوار", "مضاد هيستامين", "Alcohol", "", ""],
+      ["KCl Syr", "Potassium Chloride", "vitamins", "syr", "مخفف حسب الكلى", "مكمل بوتاسيوم", "ACEi، ARBs", "", ""],
+      ["One Alpha 1", "Alfacalcidol 1 mcg", "vitamins", "cap", "يومياً مع المراقبة", "نظير فيتامين D", "Calcium، Digoxin", "", ""],
+      ["Folic Acid", "Folic Acid 5 mg", "vitamins", "tab", "يومياً", "فيتامين B9", "Methotrexate", "", ""],
+      ["Vit. D 50,000", "Cholecalciferol", "vitamins", "cap", "أسبوعياً/شهرياً", "فيتامين D3", "Thiazides", "", ""],
+      ["B12 inj.", "Cyanocobalamin", "vitamins", "inj", "حقن حسب البروتوكول", "فيتامين B12", "Chloramphenicol", "", ""],
+      ["CaCO3 500", "Calcium Carbonate", "vitamins", "tab", "مع الطعام", "مكمل كالسيوم", "Levothyroxine، Iron", "", ""],
+      ["Ferrous Gluc.", "Ferrous Gluconate", "vitamins", "tab", "مفصول عن الشاي", "مكمل حديد", "Levothyroxine", "Deferoxamine", ""],
+      ["Ensure Milk", "Nutrition Formula", "vitamins", "syr", "حسب التقييم الغذائي", "تركيبة غذائية", "—", "", ""],
+      ["Glucerna Milk", "Diabetic Formula", "vitamins", "syr", "حسب خطة السكري", "تركيبة للسكري", "Insulin", "", ""],
+      ["Revolade 25", "Eltrombopag 25 mg", "onco", "tab", "مفصول عن الألبان 4 ساعات", "منشط الصفائح", "Calcium، Statins", "", ""],
+      ["Artamin 250", "Penicillamine 250 mg", "onco", "cap", "على معدة فارغة", "عامل مخلب للمعادن", "Iron، Digoxin", "", ""],
+      ["Hydroxyurea", "Hydroxycarbamide 500 mg", "onco", "cap", "حسب البروتوكول", "مثبط Ribonucleotide", "اللقاحات الحية", "", ""],
+      ["Imuran 50", "Azathioprine 50 mg", "onco", "tab", "مع مراقبة الدم", "مثبط مناعة", "Allopurinol", "", ""],
+      ["Xeljanz", "Tofacitinib 5 mg", "onco", "tab", "مرتين يومياً", "مثبط JAK", "اللقاحات الحية", "", ""],
+      ["Methotrexate 2.5", "Methotrexate 2.5 mg", "onco", "tab", "أسبوعياً فقط", "DMARD", "Ibuprofen", "Leucovorin", ""]
+    ];
+
+    window.SHIFA_EXTRA_NOTES = {
+  "clexane 4000": {
+    "sourceLabel": "Clexane",
+    "fields": {
+      "الفئة": "Anticoagulant (LMWH) — Cardiovascular / Hematologic",
+      "الشكل والتركيز": "حقنة مسبقة التعبئة (4000 IU، 6000 IU، 8000 IU)",
+      "طريق الإعطاء": "تحت الجلد (SC)",
+      "دواعي الاستعمال": "الوقاية والعلاج من DVT وPE؛ علاج الذبحة غير المستقرة وNSTEMI/STEMI",
+      "أعراض شائعة": "كدمات/ألم/ورم دموي في موضع الحقن، نزيف خفيف، قلة صفيحات طفيفة، ارتفاع إنزيمات الكبد",
+      "أعراض خطيرة": "نزيف حاد، HIT، ورم دموي شوكي/فوق الجافية، فرط بوتاسيوم الدم",
+      "موانع الاستعمال": "نزيف حاد نشط، تاريخ HIT خلال 100 يوم، فرط الحساسية للإينوكسابارين أو الهيبارين أو منتجات الخنزير",
+      "تحذيرات/احتياطات": "القصور الكلوي الشديد، كبار السن، انخفاض الوزن، ارتفاع الضغط غير المنضبط، الجراحة الحديثة، التخدير الشوكي",
+      "إرشادات المريض": "عدم تفريغ فقاعة الهواء قبل الحقن، عدم فرك موضع الحقن، تدوير المواقع، الإبلاغ عن أي نزيف أو براز أسود"
+    }
+  },
+  "clexane 6000": {
+    "sourceLabel": "Clexane",
+    "fields": {
+      "الفئة": "Anticoagulant (LMWH) — Cardiovascular / Hematologic",
+      "الشكل والتركيز": "حقنة مسبقة التعبئة (4000 IU، 6000 IU، 8000 IU)",
+      "طريق الإعطاء": "تحت الجلد (SC)",
+      "دواعي الاستعمال": "الوقاية والعلاج من DVT وPE؛ علاج الذبحة غير المستقرة وNSTEMI/STEMI",
+      "أعراض شائعة": "كدمات/ألم/ورم دموي في موضع الحقن، نزيف خفيف، قلة صفيحات طفيفة، ارتفاع إنزيمات الكبد",
+      "أعراض خطيرة": "نزيف حاد، HIT، ورم دموي شوكي/فوق الجافية، فرط بوتاسيوم الدم",
+      "موانع الاستعمال": "نزيف حاد نشط، تاريخ HIT خلال 100 يوم، فرط الحساسية للإينوكسابارين أو الهيبارين أو منتجات الخنزير",
+      "تحذيرات/احتياطات": "القصور الكلوي الشديد، كبار السن، انخفاض الوزن، ارتفاع الضغط غير المنضبط، الجراحة الحديثة، التخدير الشوكي",
+      "إرشادات المريض": "عدم تفريغ فقاعة الهواء قبل الحقن، عدم فرك موضع الحقن، تدوير المواقع، الإبلاغ عن أي نزيف أو براز أسود"
+    }
+  },
+  "clexane 8000": {
+    "sourceLabel": "Clexane",
+    "fields": {
+      "الفئة": "Anticoagulant (LMWH) — Cardiovascular / Hematologic",
+      "الشكل والتركيز": "حقنة مسبقة التعبئة (4000 IU، 6000 IU، 8000 IU)",
+      "طريق الإعطاء": "تحت الجلد (SC)",
+      "دواعي الاستعمال": "الوقاية والعلاج من DVT وPE؛ علاج الذبحة غير المستقرة وNSTEMI/STEMI",
+      "أعراض شائعة": "كدمات/ألم/ورم دموي في موضع الحقن، نزيف خفيف، قلة صفيحات طفيفة، ارتفاع إنزيمات الكبد",
+      "أعراض خطيرة": "نزيف حاد، HIT، ورم دموي شوكي/فوق الجافية، فرط بوتاسيوم الدم",
+      "موانع الاستعمال": "نزيف حاد نشط، تاريخ HIT خلال 100 يوم، فرط الحساسية للإينوكسابارين أو الهيبارين أو منتجات الخنزير",
+      "تحذيرات/احتياطات": "القصور الكلوي الشديد، كبار السن، انخفاض الوزن، ارتفاع الضغط غير المنضبط، الجراحة الحديثة، التخدير الشوكي",
+      "إرشادات المريض": "عدم تفريغ فقاعة الهواء قبل الحقن، عدم فرك موضع الحقن، تدوير المواقع، الإبلاغ عن أي نزيف أو براز أسود"
+    }
+  },
+  "saroten 50": {
+    "sourceLabel": "Saroten 50",
+    "fields": {
+      "الفئة": "Tricyclic Antidepressant (TCA) — CNS",
+      "الشكل والتركيز": "أقراص مغلفة 50 mg",
+      "طريق الإعطاء": "فموي (PO)",
+      "دواعي الاستعمال": "الاكتئاب الجسيم، الألم العصبي، الوقاية من الشقيقة، صداع التوتر",
+      "أعراض شائعة": "جفاف الفم، نعاس، إمساك، تشوش الرؤية، احتباس البول، زيادة الوزن، هبوط الضغط الانتصابي",
+      "أعراض خطيرة": "اضطراب نظم القلب، إطالة QT، نوبات صرع، أفكار انتحارية، متلازمة السيروتونين، زرق مغلق الزاوية",
+      "موانع الاستعمال": "احتشاء عضلة القلب الحديث، استخدام مثبطات MAO خلال 14 يوماً، اضطرابات التوصيل القلبي الشديدة، الحساسية",
+      "تحذيرات/احتياطات": "كبار السن، الزرق، تضخم البروستاتا، الصرع، أمراض القلب والكبد",
+      "إرشادات المريض": "يُؤخذ مساءً لتقليل النعاس النهاري، تجنب القيادة حتى معرفة التأثير، النهوض ببطء، عدم الإيقاف المفاجئ"
+    }
+  },
+  "procoralan": {
+    "sourceLabel": "Procoralan",
+    "fields": {
+      "الفئة": "HCN Channel Blocker — Cardiovascular",
+      "الشكل والتركيز": "أقراص مغلفة (5 mg، 7.5 mg)",
+      "طريق الإعطاء": "فموي (PO)",
+      "دواعي الاستعمال": "فشل القلب المزمن العرضي، الذبحة المستقرة المزمنة عند تعذر أو عدم كفاية حاصرات بيتا",
+      "أعراض شائعة": "ومضات بصرية، بطء القلب، صداع، دوخة، ارتفاع ضغط غير مضبوط، حصار أذيني بطيني",
+      "أعراض خطيرة": "بطء قلب شديد، رجفان أذيني، إطالة QT، سمية جنينية",
+      "موانع الاستعمال": "معدل نبض أقل من 60–70/د، فشل قلب حاد، صدمة قلبية، قصور كبدي شديد، الاعتماد على منظم ضربات، الحمل/الإرضاع، مثبطات CYP3A4 القوية",
+      "تحذيرات/احتياطات": "مراقبة النبض وتخطيط القلب، الإيقاف عند حدوث رجفان أذيني، القصور الكبدي المتوسط وكبار السن",
+      "إرشادات المريض": "يُؤخذ مرتين يومياً مع الوجبات، تجنب عصير الجريبفروت، الحذر عند القيادة ليلاً"
+    }
+  },
+  "amaryl 2": {
+    "sourceLabel": "Amaryl",
+    "fields": {
+      "الفئة": "Second-Generation Sulfonylurea — Endocrine",
+      "الشكل والتركيز": "أقراص (2 mg، 4 mg)",
+      "طريق الإعطاء": "فموي (PO)",
+      "دواعي الاستعمال": "السكري من النوع الثاني كمساعد للحمية والرياضة",
+      "أعراض شائعة": "نقص سكر الدم، زيادة الوزن، دوخة، غثيان، صداع، وهن",
+      "أعراض خطيرة": "نقص سكر شديد ومطول، فقر الدم الانحلالي (في G6PD)، تفاعلات جلدية شديدة، SIADH",
+      "موانع الاستعمال": "السكري من النوع الأول، الحماض الكيتوني السكري، الحساسية للغليميبيريد أو السلفوناميدات",
+      "تحذيرات/احتياطات": "كبار السن، القصور الكلوي/الكبدي، سوء التغذية، نقص G6PD، عدم انتظام الوجبات",
+      "إرشادات المريض": "يُؤخذ مع الفطور أو الوجبة الرئيسية الأولى، عدم تفويت الوجبات، حمل مصدر سكر سريع"
+    }
+  },
+  "amaryl 4": {
+    "sourceLabel": "Amaryl",
+    "fields": {
+      "الفئة": "Second-Generation Sulfonylurea — Endocrine",
+      "الشكل والتركيز": "أقراص (2 mg، 4 mg)",
+      "طريق الإعطاء": "فموي (PO)",
+      "دواعي الاستعمال": "السكري من النوع الثاني كمساعد للحمية والرياضة",
+      "أعراض شائعة": "نقص سكر الدم، زيادة الوزن، دوخة، غثيان، صداع، وهن",
+      "أعراض خطيرة": "نقص سكر شديد ومطول، فقر الدم الانحلالي (في G6PD)، تفاعلات جلدية شديدة، SIADH",
+      "موانع الاستعمال": "السكري من النوع الأول، الحماض الكيتوني السكري، الحساسية للغليميبيريد أو السلفوناميدات",
+      "تحذيرات/احتياطات": "كبار السن، القصور الكلوي/الكبدي، سوء التغذية، نقص G6PD، عدم انتظام الوجبات",
+      "إرشادات المريض": "يُؤخذ مع الفطور أو الوجبة الرئيسية الأولى، عدم تفويت الوجبات، حمل مصدر سكر سريع"
+    }
+  },
+  "flagyl tab": {
+    "sourceLabel": "Flagyl Tab",
+    "fields": {
+      "الفئة": "Nitroimidazole Antibiotic — Infectious Diseases / GI",
+      "الشكل والتركيز": "أقراص مغلفة (250 mg، 500 mg)",
+      "طريق الإعطاء": "فموي (PO)",
+      "دواعي الاستعمال": "العدوى اللاهوائية، استئصال H. pylori، التهاب المهبل الجرثومي، داء المشعرات، الأميبا، الجيارديا",
+      "أعراض شائعة": "طعم معدني، غثيان، قيء، فقدان الشهية، إسهال، مغص، صداع، بول داكن محمر",
+      "أعراض خطيرة": "اعتلال الأعصاب المحيطية، سمية عصبية، سمية كبدية شديدة، متلازمة ستيفنز-جونسون",
+      "موانع الاستعمال": "الحساسية للنيتروميدازول، الثلث الأول من الحمل (لداء المشعرات)، استخدام ديسلفرام خلال أسبوعين",
+      "تحذيرات/احتياطات": "القصور الكبدي الشديد، أمراض الجهاز العصبي، اعتلالات الدم، العلاج المطول",
+      "إرشادات المريض": "يُؤخذ مع الطعام، إكمال الكورس، تجنب الكحول أثناء العلاج ولمدة 3 أيام بعده، الإبلاغ عن التنميل"
+    }
+  },
+  "co diovan": {
+    "sourceLabel": "Co-Diovan",
+    "fields": {
+      "الفئة": "ARB + Thiazide Diuretic Combination — Cardiovascular",
+      "الشكل والتركيز": "أقراص مغلفة (80/12.5، 160/12.5، 160/25، 320/12.5، 320/25 mg)",
+      "طريق الإعطاء": "فموي (PO)",
+      "دواعي الاستعمال": "علاج ارتفاع ضغط الدم",
+      "أعراض شائعة": "دوخة، هبوط ضغط انتصابي، صداع، إرهاق، اضطراب الشوارد، فرط حمض اليوريك، ارتفاع طفيف في الكرياتينين",
+      "أعراض خطيرة": "وذمة وعائية، قصور كلوي حاد، اضطراب شوارد شديد، نوبة نقرس، سمية جنينية، التهاب البنكرياس، تحسس ضوئي",
+      "موانع الاستعمال": "الحمل، انقطاع البول، قصور كلوي/كبدي شديد، نقص بوتاسيوم/صوديوم مقاوم، أليسكيرين مع السكري، الحساسية للسلفوناميدات",
+      "تحذيرات/احتياطات": "مراقبة الضغط والوظائف الكلوية والشوارد، نقص الحجم، النقرس، السكري، تضيق الشريان الكلوي",
+      "إرشادات المريض": "يُؤخذ صباحاً، النهوض ببطء، الحماية من الشمس، تجنب بدائل الملح المحتوية على البوتاسيوم"
+    }
+  },
+  "tavanic 500": {
+    "sourceLabel": "Tavanic 500",
+    "fields": {
+      "الفئة": "Fluoroquinolone Antibiotic — Infectious Diseases / Respiratory / GU",
+      "الشكل والتركيز": "أقراص مغلفة 500 mg",
+      "طريق الإعطاء": "فموي (PO)",
+      "دواعي الاستعمال": "ذات الرئة المكتسبة من المجتمع، التهاب المسالك المعقد، التهاب الجيوب، عدوى الجلد والأنسجة، التهاب البروستاتا المزمن",
+      "أعراض شائعة": "غثيان، إسهال، صداع، دوخة، أرق، تحسس ضوئي",
+      "أعراض خطيرة": "التهاب/تمزق الأوتار، اعتلال الأعصاب المحيطية، سمية عصبية، إطالة QT، تمدد/تسلخ الأبهر، إسهال C. difficile، اضطراب السكر",
+      "موانع الاستعمال": "الحساسية للفلوروكينولونات، تاريخ اضطراب وتر مرتبط بها، الصرع، أقل من 18 سنة، الحمل/الإرضاع",
+      "تحذيرات/احتياطات": "كبار السن، الكورتيكوستيرويدات، الوهن العضلي الوبيل، القصور الكلوي، خطر إطالة QT",
+      "إرشادات المريض": "شرب سوائل وفيرة، الفصل عن الكالسيوم/الحديد/مضادات الحموضة بساعتين، تجنب الشمس، الإيقاف عند ألم الوتر"
+    }
+  },
+  "cardura 4": {
+    "sourceLabel": "Cardura 4",
+    "fields": {
+      "الفئة": "Alpha-1 Adrenergic Blocker — Cardiovascular / Urology",
+      "الشكل والتركيز": "أقراص (IR / XL) 4 mg",
+      "طريق الإعطاء": "فموي (PO)",
+      "دواعي الاستعمال": "تضخم البروستاتا الحميد (BPH) وارتفاع ضغط الدم",
+      "أعراض شائعة": "دوخة، هبوط ضغط انتصابي، إرهاق، صداع، نعاس، وذمة محيطية، احتقان أنفي",
+      "أعراض خطيرة": "إغماء الجرعة الأولى، متلازمة القزحية المترهلة أثناء جراحة الساد، الانتصاب المستمر (نادر)",
+      "موانع الاستعمال": "الحساسية للدوكسازوسين أو الكينازولينات، تاريخ هبوط الضغط الانتصابي، كعلاج وحيد في BPH مع انسداد بولي",
+      "تحذيرات/احتياطات": "كبار السن، القصور الكبدي، فشل القلب، المرضى المقبلون على جراحة الساد",
+      "إرشادات المريض": "الجرعة الأولى مساءً، النهوض ببطء، إبلاغ جراح العيون قبل جراحة الساد"
+    }
+  },
+  "kcl syr": {
+    "sourceLabel": "KCl Syrup",
+    "fields": {
+      "الفئة": "Electrolyte Supplement — Fluid & Electrolyte Balance",
+      "الشكل والتركيز": "شراب/محلول فموي (غالباً 10% أو 20 mEq/15 mL)",
+      "طريق الإعطاء": "فموي (PO)",
+      "دواعي الاستعمال": "الوقاية وعلاج نقص بوتاسيوم الدم",
+      "أعراض شائعة": "غثيان، قيء، انزعاج بطني، إسهال، انتفاخ، طعم مالح مزعج",
+      "أعراض خطيرة": "فرط بوتاسيوم الدم، تهيج/تقرح/نزيف هضمي",
+      "موانع الاستعمال": "فرط البوتاسيوم، قصور كلوي شديد/انقطاع البول، أديسون غير المعالج، مدرات حافظة للبوتاسيوم (إلا بمراقبة لصيقة)",
+      "تحذيرات/احتياطات": "مراقبة البوتاسيوم والوظائف الكلوية وتخطيط القلب، فشل القلب، الحماض الاستقلابي",
+      "إرشادات المريض": "تخفيفه في كوب كامل من الماء البارد أو العصير، تناوله مع/بعد الطعام، تجنب بدائل الملح"
+    }
+  },
+  "revolade 25": {
+    "sourceLabel": "Revolade 25",
+    "fields": {
+      "الفئة": "Thrombopoietin Receptor Agonist — Hematology",
+      "الشكل والتركيز": "أقراص مغلفة 25 mg",
+      "طريق الإعطاء": "فموي (PO)",
+      "دواعي الاستعمال": "نقص الصفيحات المناعي المزمن (ITP)، فقر الدم اللاتنسجي الشديد، نقص الصفيحات في التهاب الكبد C",
+      "أعراض شائعة": "غثيان، إسهال، صداع، إرهاق، ارتفاع إنزيمات الكبد، عدوى تنفسية علوية",
+      "أعراض خطيرة": "سمية كبدية شديدة، خثار وريدي/شرياني، تليف شبكي في النخاع، إعتام عدسة العين",
+      "موانع الاستعمال": "فرط الحساسية للإلترومبوباج",
+      "تحذيرات/احتياطات": "مراقبة CBC وLFTs، خطر الخثار عند ارتفاع الصفائح المفرط، فحص العين",
+      "إرشادات المريض": "على معدة فارغة، الفصل عن الألبان والمعادن بـ 4 ساعات على الأقل، الإبلاغ عن اليرقان أو تورم الساق"
+    }
+  },
+  "pradaxa 110": {
+    "sourceLabel": "Pradaxa",
+    "fields": {
+      "الفئة": "Direct Thrombin Inhibitor (DOAC) — Cardiovascular / Hematology",
+      "الشكل والتركيز": "كبسولات صلبة (110 mg، 150 mg)",
+      "طريق الإعطاء": "فموي (PO)",
+      "دواعي الاستعمال": "الوقاية من السكتة والانصمام في الرجفان الأذيني غير الصمامي؛ علاج والوقاية من DVT/PE",
+      "أعراض شائعة": "عسر هضم، أعراض التهاب المعدة، ألم بطني، غثيان، نزيف/كدمات خفيفة",
+      "أعراض خطيرة": "نزيف حاد، زيادة خطر الخثار عند الإيقاف المفاجئ، فرط الحساسية",
+      "موانع الاستعمال": "نزيف مرضي نشط، صمامات قلب ميكانيكية، قصور كلوي شديد (في كثير من البروتوكولات)، مثبطات P-gp القوية",
+      "تحذيرات/احتياطات": "تقييم الكلى، تجنب الإيقاف المبكر، كبار السن، تاريخ قرحة هضمية",
+      "إرشادات المريض": "بلع الكبسولة كاملة مع كوب ماء دون فتح أو مضغ، حفظها في عبوتها الأصلية، الإبلاغ عن النزيف"
+    }
+  },
+  "pradaxa 150": {
+    "sourceLabel": "Pradaxa",
+    "fields": {
+      "الفئة": "Direct Thrombin Inhibitor (DOAC) — Cardiovascular / Hematology",
+      "الشكل والتركيز": "كبسولات صلبة (110 mg، 150 mg)",
+      "طريق الإعطاء": "فموي (PO)",
+      "دواعي الاستعمال": "الوقاية من السكتة والانصمام في الرجفان الأذيني غير الصمامي؛ علاج والوقاية من DVT/PE",
+      "أعراض شائعة": "عسر هضم، أعراض التهاب المعدة، ألم بطني، غثيان، نزيف/كدمات خفيفة",
+      "أعراض خطيرة": "نزيف حاد، زيادة خطر الخثار عند الإيقاف المفاجئ، فرط الحساسية",
+      "موانع الاستعمال": "نزيف مرضي نشط، صمامات قلب ميكانيكية، قصور كلوي شديد (في كثير من البروتوكولات)، مثبطات P-gp القوية",
+      "تحذيرات/احتياطات": "تقييم الكلى، تجنب الإيقاف المبكر، كبار السن، تاريخ قرحة هضمية",
+      "إرشادات المريض": "بلع الكبسولة كاملة مع كوب ماء دون فتح أو مضغ، حفظها في عبوتها الأصلية، الإبلاغ عن النزيف"
+    }
+  },
+  "imuran 50": {
+    "sourceLabel": "Imuran 50",
+    "fields": {
+      "الفئة": "Immunosuppressant — Immunology / Rheumatology / GI",
+      "الشكل والتركيز": "أقراص مغلفة 50 mg",
+      "طريق الإعطاء": "فموي (PO)",
+      "دواعي الاستعمال": "منع رفض زراعة الكلى، التهاب المفاصل الروماتويدي الشديد، IBD، الذئبة الحمراء",
+      "أعراض شائعة": "غثيان، قيء، فقدان الشهية، إسهال، إرهاق خفيف، ثعلبة",
+      "أعراض خطيرة": "تثبيط نقي العظم الشديد، عدوى خطيرة، سمية كبدية، التهاب البنكرياس، زيادة خطر الأورام الخبيثة",
+      "موانع الاستعمال": "الحساسية للأزاثيوبرين أو 6-MP، الحمل (في RA إلا إذا فاقت الفوائد المخاطر)",
+      "تحذيرات/احتياطات": "فحص TPMT/NUDT15، مراقبة CBC وLFTs بانتظام",
+      "إرشادات المريض": "يُؤخذ مع الطعام، غسل اليدين، تجنب اللقاحات الحية والواقي الشمسي، الإبلاغ عن الحمى أو التهاب الحلق"
+    }
+  },
+  "artamin 250": {
+    "sourceLabel": "Artamin 250",
+    "fields": {
+      "الفئة": "Heavy Metal Chelator — Rheumatology / Metabolic",
+      "الشكل والتركيز": "كبسولة/قرص 250 mg",
+      "طريق الإعطاء": "فموي (PO)",
+      "دواعي الاستعمال": "مرض ويلسون، البيلة السيستينية، التهاب المفاصل الروماتويدي المقاوم الشديد",
+      "أعراض شائعة": "فقدان التذوق، غثيان، قيء، إسهال، فقدان الشهية، طفح، حكة",
+      "أعراض خطيرة": "تثبيط نقي العظم، سمية كلوية، متلازمات مناعية ذاتية، متلازمة غودباستشر",
+      "موانع الاستعمال": "الحساسية، تاريخ فقر الدم اللاتنسجي/نقص المحببات المرتبط به، قصور كلوي شديد (في RA)، الحمل (في RA)",
+      "تحذيرات/احتياطات": "مراقبة CBC والبول والوظائف الكلوية/الكبدية، النظر في مكملات فيتامين B6",
+      "إرشادات المريض": "على معدة فارغة، الفصل عن الحديد والزنك ومضادات الحموضة بساعتين، شرب السوائل"
+    }
+  },
+  "ursa 250": {
+    "sourceLabel": "URSA 250",
+    "fields": {
+      "الفئة": "Bile Acid — Hepatobiliary / GI",
+      "الشكل والتركيز": "كبسولة/قرص 250 mg",
+      "طريق الإعطاء": "فموي (PO)",
+      "دواعي الاستعمال": "إذابة حصى المرارة الكوليسترولية الشفافة، PBC، الوقاية من الحصى أثناء فقدان الوزن السريع",
+      "أعراض شائعة": "إسهال، براز لين، غثيان، انزعاج بطني، صداع، دوخة، ترقق خفيف للشعر",
+      "أعراض خطيرة": "سمية كبدية نادرة، تفاقم مرض كبدي سابق، فرط الحساسية",
+      "موانع الاستعمال": "الحصى المتكلسة، التهاب المرارة/القنوات الصفراوية الحاد، الانسداد الصفراوي، الحساسية لأحماض الصفراء",
+      "تحذيرات/احتياطات": "مراقبة إنزيمات الكبد دورياً؛ العلاج قد يستغرق 6–24 شهراً",
+      "إرشادات المريض": "يُؤخذ مع الطعام أو الحليب، الفصل عن مضادات الحموضة والكوليسترامين بساعتين"
+    }
+  },
+  "brilinta 90": {
+    "sourceLabel": "Brilinta 90",
+    "fields": {
+      "الفئة": "Antiplatelet (P2Y12 Inhibitor) — Cardiovascular",
+      "الشكل والتركيز": "أقراص مغلفة 90 mg",
+      "طريق الإعطاء": "فموي (PO)",
+      "دواعي الاستعمال": "تقليل الوفاة القلبية والاحتشاء والسكتة في ACS أو بعد احتشاء العضلة القلبية",
+      "أعراض شائعة": "ضيق تنفس، نزيف/كدمات خفيفة، دوخة، غثيان، فرط حمض اليوريك",
+      "أعراض خطيرة": "نزيف مهدد للحياة، توقفات بطينية/بطء نظم، وذمة وعائية",
+      "موانع الاستعمال": "نزيف مرضي نشط، تاريخ نزيف داخل الجمجمة، قصور كبدي شديد، مثبطات CYP3A4 القوية",
+      "تحذيرات/احتياطات": "تجنب الأسبرين >100 mg/يوم، الربو/COPD، بطء القلب، الجراحة المجدولة",
+      "إرشادات المريض": "مرتين يومياً مع أو بدون طعام، عدم الإيقاف دون استشارة الطبيب، إبلاغ أطباء الأسنان والجراحة"
+    }
+  },
+  "nebilet 5": {
+    "sourceLabel": "Nebilet 5",
+    "fields": {
+      "الفئة": "Beta-Blocker",
+      "الشكل والتركيز": "قرص 5 mg",
+      "طريق الإعطاء": "فموي",
+      "دواعي الاستعمال": "الضغط، فشل القلب المزمن",
+      "أعراض شائعة": "صداع، دوخة، إرهاق، تنميل، غثيان، إمساك/إسهال، ضيق نفس، وذمة",
+      "أعراض خطيرة": "بطء قلب شديد، هبوط ضغط، حصار قلبي، تشنج قصبي",
+      "موانع الاستعمال": "قصور كبدي شديد، فشل قلب حاد، متلازمة العقدة الجيبية، حصار AV 2/3، بطء قلب شديد، ربو/COPD شديد",
+      "تحذيرات/احتياطات": "عدم الإيقاف المفاجئ، إخفاء أعراض نقص السكر",
+      "إرشادات المريض": "في نفس الموعد، النهوض ببطء"
+    }
+  },
+  "concor 10": {
+    "sourceLabel": "Concor 10",
+    "fields": {
+      "الفئة": "Selective β1-Blocker",
+      "الشكل والتركيز": "قرص مغلف 10 mg",
+      "طريق الإعطاء": "فموي",
+      "دواعي الاستعمال": "الضغط، الذبحة، فشل القلب",
+      "أعراض شائعة": "بطء قلب، برودة الأطراف، إرهاق، دوخة، صداع، غثيان",
+      "أعراض خطيرة": "هبوط ضغط شديد، حصار AV، تفاقم فشل القلب، تشنج قصبي",
+      "موانع الاستعمال": "فشل قلب حاد، صدمة قلبية، حصار AV 2/3، ربو قصبي شديد، حماض استقلابي",
+      "تحذيرات/احتياطات": "تجنب الإيقاف المفاجئ، الحذر في السكري وPAD",
+      "إرشادات المريض": "يُبلع كاملاً صباحاً"
+    }
+  },
+  "vastarel mr": {
+    "sourceLabel": "Vastarel MR",
+    "fields": {
+      "الفئة": "Anti-ischemic / Metabolic Agent",
+      "الشكل والتركيز": "قرص ممتد المفعول 35 mg",
+      "طريق الإعطاء": "فموي",
+      "دواعي الاستعمال": "الذبحة المستقرة المزمنة (إضافي)",
+      "أعراض شائعة": "دوخة، صداع، ألم بطني، إسهال، عسر هضم، غثيان، طفح",
+      "أعراض خطيرة": "اضطرابات حركية (أعراض باركنسون، رعاش)، ندرة المحببات",
+      "موانع الاستعمال": "باركنسون، رعاش، تململ الساقين، قصور كلوي شديد",
+      "تحذيرات/احتياطات": "خفض الجرعة في القصور الكلوي المتوسط، ليس للنوبات الحادة",
+      "إرشادات المريض": "يُبلع كاملاً مع الوجبات"
+    }
+  },
+  "concor 5": {
+    "sourceLabel": "Concor 5",
+    "fields": {
+      "الفئة": "Selective β1-Blocker",
+      "الشكل والتركيز": "قرص مغلف 5 mg",
+      "طريق الإعطاء": "فموي",
+      "ملاحظة": "نفس ملف Concor 10 بتركيز 5 mg"
+    }
+  },
+  "lowvasc 5": {
+    "sourceLabel": "Lowvasc 5",
+    "fields": {
+      "الفئة": "Dihydropyridine CCB",
+      "الشكل والتركيز": "قرص 5 mg",
+      "طريق الإعطاء": "فموي",
+      "دواعي الاستعمال": "الضغط، الذبحة المستقرة، ذبحة برينزميتال",
+      "أعراض شائعة": "وذمة محيطية، احمرار الوجه، صداع، دوخة، خفقان، تضخم لثة (نادر)",
+      "أعراض خطيرة": "هبوط ضغط شديد، تفاقم الذبحة/MI",
+      "موانع الاستعمال": "الحساسية للدايهيدروبيريدين، هبوط ضغط شديد، صدمة قلبية، تضيق أبهري شديد",
+      "تحذيرات/احتياطات": "القصور الكبدي الشديد وفشل القلب",
+      "إرشادات المريض": "مع أو بدون طعام، تجنب الجريبفروت"
+    }
+  },
+  "dostinex": {
+    "sourceLabel": "Dostinex",
+    "fields": {
+      "الفئة": "Dopamine Agonist",
+      "الشكل والتركيز": "قرص 0.5 mg",
+      "طريق الإعطاء": "فموي",
+      "دواعي الاستعمال": "فرط البرولاكتين، تثبيط الإرضاع",
+      "أعراض شائعة": "غثيان، صداع، دوخة، دوار، إمساك، هبوط انتصابي",
+      "أعراض خطيرة": "اعتلال الصمامات القلبية، تليف رئوي/خلف الصفاق، اضطرابات السيطرة على الاندفاع",
+      "موانع الاستعمال": "ضغط غير مضبوط، اعتلال الصمامات/تليف، الحساسية لمشتقات الإرغوت",
+      "تحذيرات/احتياطات": "مراقبة البرولاكتين وتخطيط الصدى القلبي",
+      "إرشادات المريض": "مع الطعام، الالتزام بالجدول الأسبوعي"
+    }
+  },
+  "glucophage 850": {
+    "sourceLabel": "Glucophage 850",
+    "fields": {
+      "الفئة": "Biguanide",
+      "الشكل والتركيز": "قرص مغلف 850 mg",
+      "طريق الإعطاء": "فموي",
+      "دواعي الاستعمال": "السكري من النوع الثاني، PCOS (خارج النشرة)",
+      "أعراض شائعة": "إسهال، غثيان، قيء، انتفاخ، طعم معدني، نقص B12",
+      "أعراض خطيرة": "الحماض اللبني، نقص B12 الشديد",
+      "موانع الاستعمال": "eGFR < 30، حماض استقلابي، DKA، فشل كبدي شديد، جفاف شديد",
+      "تحذيرات/احتياطات": "إيقافه قبل وبعد الصبغة اليودية، مراقبة eGFR وB12",
+      "إرشادات المريض": "مع الطعام، تجنب الإفراط في الكحول"
+    }
+  },
+  "diamicron mr": {
+    "sourceLabel": "Diamicron MR",
+    "fields": {
+      "الفئة": "Sulfonylurea (2nd Gen)",
+      "الشكل والتركيز": "قرص ممتد المفعول (30 أو 60 mg)",
+      "طريق الإعطاء": "فموي",
+      "دواعي الاستعمال": "السكري من النوع الثاني",
+      "أعراض شائعة": "نقص سكر الدم، زيادة الوزن، غثيان، عسر هضم، إسهال",
+      "أعراض خطيرة": "نقص سكر شديد، يرقان ركودي، اعتلالات دم، تفاعلات جلدية",
+      "موانع الاستعمال": "النوع الأول، DKA، غيبوبة سكرية، قصور كلوي/كبدي شديد، ميكونازول، الحمل/الإرضاع",
+      "تحذيرات/احتياطات": "كبار السن، سوء التغذية، نقص G6PD",
+      "إرشادات المريض": "يُبلع كاملاً مع الفطور دون سحق"
+    }
+  },
+  "neomercazole 5": {
+    "sourceLabel": "Neomercazole 5",
+    "fields": {
+      "الفئة": "Antithyroid Agent",
+      "الشكل والتركيز": "قرص 5 mg",
+      "طريق الإعطاء": "فموي",
+      "دواعي الاستعمال": "فرط نشاط الدرق، التحضير للجراحة أو اليود المشع",
+      "أعراض شائعة": "طفح خفيف، حكة، شرى، غثيان، صداع، ألم مفصلي",
+      "أعراض خطيرة": "ندرة المحببات، سمية كبدية، التهاب البنكرياس، التهاب الأوعية، تشوهات خلقية",
+      "موانع الاستعمال": "اضطرابات دم شديدة، فشل كبدي شديد، التهاب بنكرياس سابق، الثلث الأول من الحمل",
+      "تحذيرات/احتياطات": "مراقبة CBC وLFTs، منع الحمل الفعال",
+      "إرشادات المريض": "الإيقاف الفوري عند الحمى أو التهاب الحلق أو تقرح الفم"
+    }
+  },
+  "thyroxin 50": {
+    "sourceLabel": "Thyroxin 50",
+    "fields": {
+      "الفئة": "Thyroid Hormone Replacement",
+      "الشكل والتركيز": "قرص 50 mcg",
+      "طريق الإعطاء": "فموي",
+      "دواعي الاستعمال": "قصور الدرق، تثبيط TSH، غيبوبة الميخيديما",
+      "أعراض شائعة": "غالباً لا توجد (أعراض فرط الدرق عند زيادة الجرعة)",
+      "أعراض خطيرة": "اضطراب نظم القلب، ذبحة/MI، هشاشة العظام",
+      "موانع الاستعمال": "قصور كظري غير معالج، MI حاد، تسمم درقي غير معالج",
+      "تحذيرات/احتياطات": "مراقبة TSH، تجنب تبديل العلامات دون فحص",
+      "إرشادات المريض": "على معدة فارغة بالماء قبل الفطور بـ 30–60 دقيقة، الفصل عن الكالسيوم/الحديد 4 ساعات"
+    }
+  },
+  "thyroxin 100": {
+    "sourceLabel": "Thyroxin 100",
+    "fields": {
+      "الفئة": "Thyroid Hormone Replacement",
+      "الشكل والتركيز": "قرص 100 mcg",
+      "طريق الإعطاء": "فموي",
+      "ملاحظة": "نفس ملف Thyroxin 50 بتركيز 100 mcg"
+    }
+  },
+  "sustanon 250": {
+    "sourceLabel": "Sustanon 250",
+    "fields": {
+      "الفئة": "Androgen / TRT",
+      "الشكل والتركيز": "محلول زيتي للحقن 250 mg/mL (1 mL)",
+      "طريق الإعطاء": "عضلي عميق (IM) فقط",
+      "دواعي الاستعمال": "قصور الغدد التناسلية الذكري",
+      "أعراض شائعة": "ألم موضع الحقن، حب الشباب، احتباس السوائل، زيادة الهيماتوكريت، تثدي",
+      "أعراض خطيرة": "VTE، كثرة الحمر، تضخم/تحفيز سرطان البروستاتا، تفاقم انقطاع النفس، عقم",
+      "موانع الاستعمال": "سرطان البروستاتا أو الثدي الذكري، الحساسية للفول السوداني/الصويا",
+      "تحذيرات/احتياطات": "مراقبة PSA والهيماتوكريت والكبد والدهون",
+      "إرشادات المريض": "حقن عضلي عميق فقط وليس وريدياً"
+    }
+  },
+  "decadron 0.5": {
+    "sourceLabel": "Decadron 0.5",
+    "fields": {
+      "الفئة": "Systemic Corticosteroid",
+      "الشكل والتركيز": "قرص 0.5 mg",
+      "طريق الإعطاء": "فموي",
+      "دواعي الاستعمال": "التهاب/حساسية شديدة، وذمة دماغية، غثيان الكيماوي، ربو/COPD",
+      "أعراض شائعة": "زيادة الشهية، أرق، تقلب المزاج، ارتفاع السكر، تهيج هضمي",
+      "أعراض خطيرة": "تثبيط محور HPA، قرحة/نزيف هضمي، عدوى شديدة، هشاشة، زرق/ساد",
+      "موانع الاستعمال": "عدوى فطرية جهازية، لقاحات حية (بجرعات مثبطة للمناعة)، الحساسية",
+      "تحذيرات/احتياطات": "عدم الإيقاف المفاجئ بعد الاستخدام المطول",
+      "إرشادات المريض": "مع الطعام/الحليب، صباحاً إن أمكن"
+    }
+  },
+  "h.cortison 20": {
+    "sourceLabel": "H.cortison 20",
+    "fields": {
+      "الفئة": "Systemic Corticosteroid",
+      "الشكل والتركيز": "قرص 20 mg",
+      "طريق الإعطاء": "فموي",
+      "دواعي الاستعمال": "قصور الكظر، التهاب/حساسية",
+      "أعراض شائعة": "احتباس السوائل، وذمة، زيادة الوزن، أرق، ارتفاع السكر والضغط",
+      "أعراض خطيرة": "أزمة كظرية، نزيف/قرحة، تثبيط مناعي، هشاشة، نقص البوتاسيوم",
+      "موانع الاستعمال": "عدوى فطرية جهازية، الحساسية",
+      "تحذيرات/احتياطات": "تعديل جرعة الإجهاد أثناء المرض، الفطام التدريجي",
+      "إرشادات المريض": "مع الطعام، حمل بطاقة طوارئ الستيرويد"
+    }
+  },
+  "depo medrol inj": {
+    "sourceLabel": "Depo Medrol inj",
+    "fields": {
+      "الفئة": "Depot Corticosteroid",
+      "الشكل والتركيز": "معلق للحقن 40 mg/mL (أو 80 mg/2 mL)",
+      "طريق الإعطاء": "عضلي، داخل المفصل، أو داخل الآفة (ليس IV أو داخل القراب)",
+      "دواعي الاستعمال": "التهاب المفاصل/الأنسجة الرخوة، حساسية شديدة",
+      "أعراض شائعة": "ألم/ضمور موضع الحقن، تهيج مؤقت للمفصل، احمرار، ارتفاع سكر عابر",
+      "أعراض خطيرة": "التهاب مفصل إنتاني، تمزق وتر، تثبيط HPA، قرحة، هشاشة",
+      "موانع الاستعمال": "الحقن IV أو intrathecal، عدوى فطرية جهازية، مفصل مصاب/غير مستقر، لقاحات حية",
+      "تحذيرات/احتياطات": "تعقيم صارم، مراقبة السكر لعدة أيام",
+      "إرشادات المريض": "إراحة المفصل 24–48 ساعة، الإبلاغ عن علامات العدوى"
+    }
+  },
+  "prednisolone 5": {
+    "sourceLabel": "Prednisolone 5",
+    "fields": {
+      "الفئة": "Systemic Corticosteroid",
+      "الشكل والتركيز": "قرص 5 mg",
+      "طريق الإعطاء": "فموي",
+      "دواعي الاستعمال": "نوبات الربو/COPD، أمراض مناعية والتهابية",
+      "أعراض شائعة": "زيادة الشهية، عسر هضم، أرق، تقلب المزاج، ارتفاع السكر، كدمات",
+      "أعراض خطيرة": "تثبيط HPA، نزيف هضمي، هشاشة، عدوى، ساد/زرق، كوشينغ",
+      "موانع الاستعمال": "عدوى فطرية جهازية، لقاحات حية، الحساسية",
+      "تحذيرات/احتياطات": "الفطام التدريجي إذا استُخدم لأكثر من 7–14 يوماً",
+      "إرشادات المريض": "مع الطعام/الحليب صباحاً"
+    }
+  },
+  "florinef 0.1": {
+    "sourceLabel": "Florinef 0.1",
+    "fields": {
+      "الفئة": "Mineralocorticoid",
+      "الشكل والتركيز": "قرص 0.1 mg",
+      "طريق الإعطاء": "فموي",
+      "دواعي الاستعمال": "قصور الكظر الأولي، هبوط الضغط الانتصابي الشديد",
+      "أعراض شائعة": "احتباس الصوديوم/الماء، وذمة، ارتفاع الضغط، نقص البوتاسيوم، صداع",
+      "أعراض خطيرة": "ارتفاع ضغط شديد، فشل قلب، اضطراب نظم بسبب نقص البوتاسيوم",
+      "موانع الاستعمال": "عدوى فطرية جهازية، الحساسية",
+      "تحذيرات/احتياطات": "مراقبة الضغط والوزن والشوارد والرينين",
+      "إرشادات المريض": "الالتزام بتعليمات الملح، الإبلاغ عن زيادة الوزن المفاجئة"
+    }
+  },
+  "lansoprazole": {
+    "sourceLabel": "Lansoprazole",
+    "fields": {
+      "الفئة": "PPI",
+      "الشكل والتركيز": "كبسولة/قرص متحلل (15، 30 mg)",
+      "طريق الإعطاء": "فموي",
+      "دواعي الاستعمال": "GERD، قرحة، H. pylori، وقاية من NSAIDs، زولينجر-إليسون",
+      "أعراض شائعة": "صداع، إسهال، غثيان، ألم بطني، إمساك",
+      "أعراض خطيرة": "C. difficile، نقص المغنيسيوم، نقص B12، كسور، التهاب كلوي خلالي",
+      "موانع الاستعمال": "الحساسية، التزامن مع rilpivirine",
+      "تحذيرات/احتياطات": "استبعاد الأورام المعدية، الكبد الشديد",
+      "إرشادات المريض": "قبل الفطور بـ 30–60 دقيقة، يُبلع كاملاً"
+    }
+  },
+  "famodar 40": {
+    "sourceLabel": "Famodar 40",
+    "fields": {
+      "الفئة": "H2 Blocker",
+      "الشكل والتركيز": "قرص مغلف 40 mg",
+      "طريق الإعطاء": "فموي",
+      "دواعي الاستعمال": "قرحة، GERD، حرقة، زولينجر-إليسون",
+      "أعراض شائعة": "صداع، دوخة، إمساك، إسهال",
+      "أعراض خطيرة": "تشوش/هذيان (كبار السن/الكلوي)، اضطراب نظم، قلة الصفيحات",
+      "موانع الاستعمال": "الحساسية",
+      "تحذيرات/احتياطات": "تعديل الجرعة في القصور الكلوي",
+      "إرشادات المريض": "مع أو بدون طعام، غالباً مساءً"
+    }
+  },
+  "buscopan": {
+    "sourceLabel": "Buscopan",
+    "fields": {
+      "الفئة": "Antispasmodic (Anticholinergic)",
+      "الشكل والتركيز": "قرص 10 mg، تحميلة 10 mg، حقن 20 mg/mL",
+      "طريق الإعطاء": "فموي/شرجي/IV/IM",
+      "دواعي الاستعمال": "تشنجات العضلات الملساء، IBS، عسر الطمث",
+      "أعراض شائعة": "جفاف الفم، تشوش الرؤية، تسرع القلب، إمساك، احتباس البول",
+      "أعراض خطيرة": "صدمة تأقية (نادرة)، احتباس بولي شديد، زرق حاد",
+      "موانع الاستعمال": "الوهن العضلي الوبيل، تضخم القولون، زرق ضيق الزاوية، انسداد هضمي",
+      "تحذيرات/احتياطات": "كبار السن، عدم انتظام ضربات القلب، GERD",
+      "إرشادات المريض": "عند اللزوم، تجنب القيادة عند تشوش الرؤية"
+    }
+  },
+  "librax": {
+    "sourceLabel": "Librax",
+    "fields": {
+      "الفئة": "Anxiolytic + Anticholinergic",
+      "الشكل والتركيز": "كبسولة (5 mg / 2.5 mg)",
+      "طريق الإعطاء": "فموي",
+      "دواعي الاستعمال": "IBS، مساعد في القرحة، التهاب الأمعاء والقولون",
+      "أعراض شائعة": "نعاس، دوخة، جفاف الفم، إمساك، تشوش الرؤية",
+      "أعراض خطيرة": "تثبيط تنفسي، اعتماد/انسحاب، تخدير شديد، احتباس بولي",
+      "موانع الاستعمال": "الزرق، BPH، انسداد عنق المثانة، قصور تنفسي شديد، الحساسية",
+      "تحذيرات/احتياطات": "خطر الإدمان والاعتماد (مادة خاضعة للرقابة)، عدم الإيقاف المفاجئ",
+      "إرشادات المريض": "قبل الوجبات بـ 30–60 دقيقة وعند النوم، تجنب الكحول والقيادة"
+    }
+  },
+  "duspatalin 135": {
+    "sourceLabel": "Duspatalin 135",
+    "fields": {
+      "الفئة": "Antispasmodic",
+      "الشكل والتركيز": "قرص مغلف 135 mg / كبسولة SR 200 mg",
+      "طريق الإعطاء": "فموي",
+      "دواعي الاستعمال": "ألم وتشنجات وانتفاخ IBS",
+      "أعراض شائعة": "غالباً جيد التحمل؛ غثيان/دوخة/صداع خفيف نادر",
+      "أعراض خطيرة": "فرط حساسية/وذمة وعائية (نادر جداً)",
+      "موانع الاستعمال": "الحساسية، العلوص الشللي",
+      "تحذيرات/احتياطات": "عدم تحمل الجالاكتوز، الحمل/الإرضاع",
+      "إرشادات المريض": "يُبلع كاملاً قبل الوجبات بـ 20 دقيقة"
+    }
+  },
+  "motilium 10": {
+    "sourceLabel": "Motilium 10",
+    "fields": {
+      "الفئة": "Prokinetic / Antiemetic",
+      "الشكل والتركيز": "قرص 10 mg / معلق 1 mg/mL",
+      "طريق الإعطاء": "فموي",
+      "دواعي الاستعمال": "غثيان وقيء، عسر هضم وظيفي، خزل المعدة",
+      "أعراض شائعة": "جفاف الفم، صداع، مغص خفيف، فرط البرولاكتين",
+      "أعراض خطيرة": "إطالة QT، اضطراب نظم بطيني، موت قلبي مفاجئ",
+      "موانع الاستعمال": "إطالة QT، قصور كبدي شديد، نزيف/انسداد هضمي، مثبطات CYP3A4 القوية",
+      "تحذيرات/احتياطات": "أقل جرعة لأقصر مدة (غالباً ≤ أسبوع)، كبار السن، أمراض القلب",
+      "إرشادات المريض": "قبل الوجبات بـ 15–30 دقيقة، حد أقصى 30 mg/يوم"
+    }
+  },
+  "dulcolax": {
+    "sourceLabel": "Dulcolax tab.",
+    "fields": {
+      "الفئة": "Stimulant Laxative",
+      "الشكل والتركيز": "قرص معوي 5 mg / تحميلة 10 mg",
+      "طريق الإعطاء": "فموي/شرجي",
+      "دواعي الاستعمال": "إمساك قصير الأمد، تفريغ الأمعاء",
+      "أعراض شائعة": "مغص، إسهال، غثيان",
+      "أعراض خطيرة": "اضطراب الشوارد، جفاف، اعتماد على الملينات",
+      "موانع الاستعمال": "انسداد معوي، ألم بطني حاد/زائدة، جفاف شديد، نزيف شرجي",
+      "تحذيرات/احتياطات": "استخدام قصير الأمد (≤ 5–7 أيام)",
+      "إرشادات المريض": "يُبلع كاملاً مساءً، الفصل عن الحليب ومضادات الحموضة بساعة"
+    }
+  },
+  "lactulose syr": {
+    "sourceLabel": "Lactulose syr",
+    "fields": {
+      "الفئة": "Osmotic Laxative",
+      "الشكل والتركيز": "شراب (3.35 g/5 mL أو 10 g/15 mL)",
+      "طريق الإعطاء": "فموي",
+      "دواعي الاستعمال": "إمساك مزمن، الاعتلال الدماغي الكبدي",
+      "أعراض شائعة": "غازات، انتفاخ، مغص، إسهال",
+      "أعراض خطيرة": "جفاف شديد، اضطراب الشوارد",
+      "موانع الاستعمال": "الجالاكتوزيميا، انسداد معوي",
+      "تحذيرات/احتياطات": "مرضى السكري",
+      "إرشادات المريض": "قد يستغرق 24–48 ساعة، إكثار السوائل"
+    }
+  },
+  "creon": {
+    "sourceLabel": "Creon",
+    "fields": {
+      "الفئة": "Pancreatic Enzyme Replacement",
+      "الشكل والتركيز": "كبسولة متأخرة التحرر (10,000 / 25,000 / 40,000)",
+      "طريق الإعطاء": "فموي",
+      "دواعي الاستعمال": "قصور البنكرياس الخارجي",
+      "أعراض شائعة": "ألم بطني، غثيان، قيء، غازات، إسهال/إمساك",
+      "أعراض خطيرة": "اعتلال القولون الليفي، فرط حمض اليوريك، حساسية (أصل خنزيري)",
+      "موانع الاستعمال": "حساسية بروتينات الخنزير، التهاب البنكرياس الحاد المبكر",
+      "تحذيرات/احتياطات": "عدم تجاوز 10,000 وحدة ليباز/كغ/يوم",
+      "إرشادات المريض": "أثناء أو بعد الوجبة مباشرة، بلعها كاملة أو نثر الحبيبات على طعام حمضي لين"
+    }
+  },
+  "nexium 40": {
+    "sourceLabel": "Nexium 40",
+    "fields": {
+      "الفئة": "PPI",
+      "الشكل والتركيز": "قرص/كبسولة متأخرة 40 mg / قارورة IV 40 mg",
+      "طريق الإعطاء": "فموي/IV",
+      "دواعي الاستعمال": "التهاب المريء التآكلي، GERD، H. pylori، وقاية NSAIDs",
+      "أعراض شائعة": "صداع، إسهال، غثيان، غازات، ألم بطني، جفاف الفم",
+      "أعراض خطيرة": "C. difficile، نقص المغنيسيوم، نقص B12، كسور، التهاب كلوي",
+      "موانع الاستعمال": "الحساسية، rilpivirine",
+      "تحذيرات/احتياطات": "القصور الكبدي الشديد (حد أقصى 20 mg)",
+      "إرشادات المريض": "قبل الوجبة بـ 30–60 دقيقة، بلعها كاملة"
+    }
+  },
+  "deflat tab.": {
+    "sourceLabel": "Deflat tab.",
+    "fields": {
+      "الفئة": "Antiflatulent",
+      "الشكل والتركيز": "قرص للمضغ (40، 80، 125 mg)",
+      "طريق الإعطاء": "فموي",
+      "دواعي الاستعمال": "غازات وانتفاخ البطن",
+      "أعراض شائعة": "لا توجد أعراض مهمة",
+      "أعراض خطيرة": "غثيان أو إسهال خفيف نادر جداً",
+      "موانع الاستعمال": "الحساسية",
+      "تحذيرات/احتياطات": "لا يمنع تكون الغازات",
+      "إرشادات المريض": "يُمضغ جيداً بعد الوجبات وعند النوم"
+    }
+  },
+  "one alpha 1": {
+    "sourceLabel": "One Alpha 1",
+    "fields": {
+      "الفئة": "Active Vitamin D Analog",
+      "الشكل والتركيز": "كبسولة طرية (0.25، 0.5، 1 mcg)",
+      "طريق الإعطاء": "فموي",
+      "دواعي الاستعمال": "الحثل العظمي الكلوي، قصور الدريقات، نقص الكالسيوم، لين العظام",
+      "أعراض شائعة": "غثيان خفيف، انزعاج بطني، طفح",
+      "أعراض خطيرة": "فرط كالسيوم الدم، بيلة كالسيومية، تكلس كلوي",
+      "موانع الاستعمال": "فرط كالسيوم الدم، سمية فيتامين D، تكلس نقيلي",
+      "تحذيرات/احتياطات": "مراقبة الكالسيوم والفوسفات",
+      "إرشادات المريض": "مع أو بدون طعام، الإبلاغ عن أعراض ارتفاع الكالسيوم"
+    }
+  },
+  "folic acid": {
+    "sourceLabel": "Folic Acid",
+    "fields": {
+      "الفئة": "Hematopoietic Vitamin (B9)",
+      "الشكل والتركيز": "قرص (0.4، 1، 5 mg)",
+      "طريق الإعطاء": "فموي",
+      "دواعي الاستعمال": "فقر الدم الضخم الأرومات، الوقاية من تشوهات الأنبوب العصبي، مع الميثوتريكسات",
+      "أعراض شائعة": "جيد التحمل؛ غثيان/انتفاخ خفيف نادر",
+      "أعراض خطيرة": "إخفاء علامات نقص B12 الدموية",
+      "موانع الاستعمال": "الحساسية، فقر الدم الخبيث (دون B12)",
+      "تحذيرات/احتياطات": "استبعاد نقص B12 قبل الجرعات العالية",
+      "إرشادات المريض": "مرة يومياً، البدء قبل الحمل بشهر على الأقل"
+    }
+  },
+  "b12 inj.": {
+    "sourceLabel": "B12 inj.",
+    "fields": {
+      "الفئة": "Hematopoietic Vitamin (B12)",
+      "الشكل والتركيز": "أمبولة 1000 mcg/mL",
+      "طريق الإعطاء": "عضلي (IM) أو تحت الجلد العميق",
+      "دواعي الاستعمال": "فقر الدم الخبيث، نقص B12، الاعتلال العصبي",
+      "أعراض شائعة": "ألم/احمرار خفيف، حكة، إسهال خفيف",
+      "أعراض خطيرة": "نقص البوتاسيوم المبكر، صدمة تأقية (نادرة)",
+      "موانع الاستعمال": "الحساسية، اعتلال ليبر البصري",
+      "تحذيرات/احتياطات": "مراقبة البوتاسيوم والشبكيات",
+      "إرشادات المريض": "الالتزام بجدول الصيانة"
+    }
+  },
+  "lipitor 40mg": {
+    "sourceLabel": "Lipitor 40mg",
+    "fields": {
+      "الفئة": "High-intensity Statin",
+      "الشكل والتركيز": "قرص مغلف 40 mg",
+      "طريق الإعطاء": "فموي",
+      "دواعي الاستعمال": "فرط الكوليسترول، الوقاية القلبية",
+      "أعراض شائعة": "ألم عضلي، ألم مفصلي، إسهال، ارتفاع طفيف في إنزيمات الكبد",
+      "أعراض خطيرة": "انحلال الربيدات، اعتلال عضلي شديد، سمية كبدية، سكري مستجد",
+      "موانع الاستعمال": "مرض كبدي نشط، الحمل/الإرضاع",
+      "تحذيرات/احتياطات": "LFTs والدهون، مراقبة ألم العضلات",
+      "إرشادات المريض": "في أي وقت مع أو بدون طعام"
+    }
+  },
+  "b. complex": {
+    "sourceLabel": "B. Complex",
+    "fields": {
+      "الفئة": "Water-soluble Vitamin Combination",
+      "الشكل والتركيز": "قرص/كبسولة/أمبولة",
+      "طريق الإعطاء": "فموي/IM",
+      "دواعي الاستعمال": "نقص فيتامين B، دعم الاعتلال العصبي، إرهاق",
+      "أعراض شائعة": "بول أصفر فاقع (غير ضار)، اضطراب هضمي خفيف",
+      "أعراض خطيرة": "اعتلال عصبي حسي (بجرعات B6 المفرطة المزمنة)",
+      "موانع الاستعمال": "الحساسية لأي مكون",
+      "تحذيرات/احتياطات": "تجنب الجرعات الضخمة من B6",
+      "إرشادات المريض": "مع الطعام"
+    }
+  },
+  "ferrous gluc.": {
+    "sourceLabel": "Ferrous Gluc.",
+    "fields": {
+      "الفئة": "Oral Iron Supplement",
+      "الشكل والتركيز": "قرص/كبسولة (300–325 mg)",
+      "طريق الإعطاء": "فموي",
+      "دواعي الاستعمال": "فقر الدم بعوز الحديد",
+      "أعراض شائعة": "إمساك، غثيان، انزعاج شرسوفي، براز داكن",
+      "أعراض خطيرة": "تهيج هضمي شديد، سمية حادة بالحديد",
+      "موانع الاستعمال": "داء ترسب الأصبغة الدموية، فقر الدم الانحلالي غير الناتج عن نقص الحديد",
+      "تحذيرات/احتياطات": "حفظه بعيداً عن الأطفال",
+      "إرشادات المريض": "على معدة فارغة مع فيتامين C (أو طعام قليل عند التهيج)"
+    }
+  },
+  "nahco3": {
+    "sourceLabel": "NaHCO3",
+    "fields": {
+      "الفئة": "Alkalinizing Agent / Antacid",
+      "الشكل والتركيز": "قرص/مسحوق/محلول IV",
+      "طريق الإعطاء": "فموي/IV",
+      "دواعي الاستعمال": "الحماض الاستقلابي، قلوية البول، حرقة قصيرة الأمد",
+      "أعراض شائعة": "تجشؤ، غازات، انتفاخ، غثيان",
+      "أعراض خطيرة": "قلاء استقلابي، فرط الصوديوم/وذمة، نقص البوتاسيوم",
+      "موانع الاستعمال": "قلاء استقلابي/تنفسي، وذمة/فشل قلب شديد، نقص الكالسيوم",
+      "تحذيرات/احتياطات": "مراقبة الشوارد وpH الدم",
+      "إرشادات المريض": "مع كوب ماء كامل بعد الطعام"
+    }
+  },
+  "vit. d 50,000": {
+    "sourceLabel": "Vit. D 50,000",
+    "fields": {
+      "الفئة": "Fat-Soluble Vitamin",
+      "الشكل والتركيز": "كبسولة/قرص 50,000 IU",
+      "طريق الإعطاء": "فموي",
+      "دواعي الاستعمال": "نقص فيتامين D، مساعد في الهشاشة",
+      "أعراض شائعة": "غثيان خفيف، إمساك، طعم معدني",
+      "أعراض خطيرة": "فرط كالسيوم الدم، حصى الكلى",
+      "موانع الاستعمال": "فرط كالسيوم الدم، فرط فيتامين D، سوء الامتصاص",
+      "تحذيرات/احتياطات": "مراقبة الكالسيوم و25(OH)D، الساركويد",
+      "إرشادات المريض": "أسبوعياً مع أكبر/أدسم وجبة"
+    }
+  },
+  "caco3 500": {
+    "sourceLabel": "CaCO3 500",
+    "fields": {
+      "الفئة": "Mineral Supplement / Antacid",
+      "الشكل والتركيز": "قرص/مضغ 500 mg",
+      "طريق الإعطاء": "فموي",
+      "دواعي الاستعمال": "نقص الكالسيوم، الهشاشة، فرط الفوسفات، حرقة",
+      "أعراض شائعة": "إمساك، انتفاخ، غازات",
+      "أعراض خطيرة": "فرط كالسيوم الدم، حصى الكلى، متلازمة الحليب-القلوي",
+      "موانع الاستعمال": "فرط كالسيوم الدم، بيلة كالسيومية، حصى شديدة",
+      "تحذيرات/احتياطات": "يحتاج حمض المعدة للامتصاص",
+      "إرشادات المريض": "مع الطعام، إكثار الماء"
+    }
+  },
+  "asacol 800": {
+    "sourceLabel": "Asacol 800",
+    "fields": {
+      "الفئة": "5-ASA",
+      "الشكل والتركيز": "قرص متأخر التحرر 800 mg",
+      "طريق الإعطاء": "فموي",
+      "دواعي الاستعمال": "التهاب القولون التقرحي الخفيف إلى المتوسط",
+      "أعراض شائعة": "صداع، غثيان، ألم بطني، إسهال، غازات",
+      "أعراض خطيرة": "سمية كلوية، متلازمة عدم تحمل حادة، التهاب البنكرياس/الكبد",
+      "موانع الاستعمال": "الحساسية للساليسيلات/الأمينوساليسيلات",
+      "تحذيرات/احتياطات": "تقييم الكلى، عدم السحق",
+      "إرشادات المريض": "يُبلع كاملاً"
+    }
+  },
+  "hepa-merz": {
+    "sourceLabel": "Hepa-Merz",
+    "fields": {
+      "الفئة": "Ammonia-Lowering Agent",
+      "الشكل والتركيز": "حبيبات 3 g / أمبولات IV",
+      "طريق الإعطاء": "فموي/IV",
+      "دواعي الاستعمال": "فرط الأمونيا والاعتلال الدماغي الكبدي",
+      "أعراض شائعة": "غثيان، قيء، ألم معدي، غازات، إسهال",
+      "أعراض خطيرة": "حساسية نادرة، ارتفاع يوريا عابر بجرعات IV العالية",
+      "موانع الاستعمال": "قصور كلوي شديد (كرياتينين > 3 mg/dL)",
+      "تحذيرات/احتياطات": "مراقبة اليوريا والتخفيف المناسب",
+      "إرشادات المريض": "يُذاب في ماء/عصير/شاي ويُشرب بعد الأكل"
+    }
+  },
+  "blopress 16": {
+    "sourceLabel": "Blopress 16",
+    "fields": {
+      "الفئة": "ARB",
+      "الشكل والتركيز": "قرص 16 mg",
+      "طريق الإعطاء": "فموي",
+      "دواعي الاستعمال": "الضغط، فشل القلب",
+      "أعراض شائعة": "دوخة، دوار، إرهاق، صداع، ألم ظهر خفيف",
+      "أعراض خطيرة": "فرط بوتاسيوم الدم، هبوط ضغط، قصور كلوي حاد، وذمة وعائية",
+      "موانع الاستعمال": "الحمل، قصور كبدي شديد، أليسكيرين مع السكري",
+      "تحذيرات/احتياطات": "مراقبة الضغط والكرياتينين والبوتاسيوم",
+      "إرشادات المريض": "النهوض ببطء، تجنب بدائل الملح"
+    }
+  },
+  "plavix 75": {
+    "sourceLabel": "Plavix 75",
+    "fields": {
+      "الفئة": "Antiplatelet",
+      "الشكل والتركيز": "قرص 75 mg",
+      "طريق الإعطاء": "فموي",
+      "دواعي الاستعمال": "الوقاية من الأحداث الخثارية العصبية/القلبية",
+      "أعراض شائعة": "كدمات سهلة، نزيف خفيف، عسر هضم، إسهال",
+      "أعراض خطيرة": "نزيف حاد، TTP",
+      "موانع الاستعمال": "نزيف مرضي نشط، فرط الحساسية",
+      "تحذيرات/احتياطات": "إيقافه 5–7 أيام قبل الجراحة الاختيارية إن أمكن",
+      "إرشادات المريض": "الإبلاغ عن النزيف أو البراز الأسود"
+    }
+  },
+  "fosamax 70": {
+    "sourceLabel": "Fosamax 70",
+    "fields": {
+      "الفئة": "Bisphosphonate",
+      "الشكل والتركيز": "قرص 70 mg",
+      "طريق الإعطاء": "فموي",
+      "دواعي الاستعمال": "هشاشة العظام",
+      "أعراض شائعة": "حرقة، عسر هضم، ألم بطني/عضلي، غثيان",
+      "أعراض خطيرة": "التهاب/قرحة المريء، نخر الفك، كسور فخذ غير نمطية",
+      "موانع الاستعمال": "تشوهات المريء، عدم القدرة على الجلوس/الوقوف 30 دقيقة، نقص الكالسيوم",
+      "تحذيرات/احتياطات": "تصحيح الكالسيوم وفيتامين D، CrCl < 35",
+      "إرشادات المريض": "صباحاً مع كوب ماء كامل والبقاء منتصباً 30 دقيقة"
+    }
+  },
+  "pentasa enema": {
+    "sourceLabel": "Pentasa Enema",
+    "fields": {
+      "الفئة": "5-ASA (Topical)",
+      "الشكل والتركيز": "حقنة شرجية 1 g/100 mL",
+      "طريق الإعطاء": "شرجي",
+      "دواعي الاستعمال": "التهاب القولون التقرحي القاصي",
+      "أعراض شائعة": "تهيج شرجي، مغص، غازات، غثيان خفيف",
+      "أعراض خطيرة": "قصور كلوي نادر، فرط حساسية",
+      "موانع الاستعمال": "الحساسية للساليسيلات/الكبريتيت",
+      "تحذيرات/احتياطات": "القصور الكلوي/الكبدي، قد يصبغ الملابس",
+      "إرشادات المريض": "مساءً، الاستلقاء على الجانب الأيسر ومحاولة الاحتفاظ به"
+    }
+  },
+  "pentasa 1 g tab": {
+    "sourceLabel": "Pentasa 1 g",
+    "fields": {
+      "الفئة": "5-ASA",
+      "الشكل والتركيز": "قرص مديد التحرر 1 g",
+      "طريق الإعطاء": "فموي",
+      "دواعي الاستعمال": "التهاب القولون التقرحي وكرون",
+      "أعراض شائعة": "صداع، غثيان، إسهال، ألم بطني",
+      "أعراض خطيرة": "سمية كلوية، التهاب البنكرياس، اعتلالات دم",
+      "موانع الاستعمال": "الحساسية، قصور كلوي/كبدي شديد",
+      "تحذيرات/احتياطات": "مراقبة الكلى دورياً",
+      "إرشادات المريض": "يُبلع كاملاً أو يُشتت في ماء بارد دون سحق"
+    }
+  },
+  "pentasa suppository": {
+    "sourceLabel": "Pentasa Suppository",
+    "fields": {
+      "الفئة": "5-ASA",
+      "الشكل والتركيز": "تحميلة 1 g",
+      "طريق الإعطاء": "شرجي",
+      "دواعي الاستعمال": "التهاب المستقيم التقرحي",
+      "أعراض شائعة": "انزعاج شرجي، غازات، صداع",
+      "أعراض خطيرة": "سمية كلوية نادرة، عدم تحمل حاد",
+      "موانع الاستعمال": "الحساسية",
+      "تحذيرات/احتياطات": "حفظه في مكان بارد (<25°C)",
+      "إرشادات المريض": "غسل اليدين، محاولة الاحتفاظ بها 1–3 ساعات أو طوال الليل"
+    }
+  },
+  "asacol suppository": {
+    "sourceLabel": "Asacol Suppository",
+    "fields": {
+      "الفئة": "5-ASA",
+      "الشكل والتركيز": "تحميلة (250 أو 500 mg)",
+      "طريق الإعطاء": "شرجي",
+      "دواعي الاستعمال": "التهاب المستقيم والقولون السيني التقرحي",
+      "أعراض شائعة": "حرقان/انزعاج شرجي، صداع خفيف، غازات",
+      "أعراض خطيرة": "سمية كلوية نادرة، حساسية",
+      "موانع الاستعمال": "الحساسية",
+      "تحذيرات/احتياطات": "مراقبة الكلى عند الاستخدام المطول",
+      "إرشادات المريض": "تفريغ الأمعاء قبل الإدخال"
+    }
+  },
+  "ensure milk": {
+    "sourceLabel": "Ensure",
+    "fields": {
+      "الفئة": "Enteral Nutritional Supplement",
+      "الشكل والتركيز": "مسحوق/سائل جاهز",
+      "طريق الإعطاء": "فموي أو أنبوبي",
+      "دواعي الاستعمال": "سوء التغذية، ضعف الشهية، النقاهة",
+      "أعراض شائعة": "انتفاخ، غثيان خفيف، إسهال/إمساك",
+      "أعراض خطيرة": "فرط السكر، اضطراب السوائل/الشوارد في الفشل الكلوي",
+      "موانع الاستعمال": "الجالاكتوزيميا، غير مخصص للحقن الوريدي",
+      "تحذيرات/احتياطات": "يحتوي حليباً وصويا، الحذر في السكري وCKD",
+      "إرشادات المريض": "يُخلط بماء بارد/فاتر ويُبرّد ويُستهلك خلال 24 ساعة"
+    }
+  },
+  "ranexa 500": {
+    "sourceLabel": "Ranexa 500",
+    "fields": {
+      "الفئة": "Antianginal",
+      "الشكل والتركيز": "قرص ER 500 mg",
+      "طريق الإعطاء": "فموي",
+      "ملاحظة": "نفس ملف Ranexa 375 بتركيز 500 mg"
+    }
+  },
+  "xeljanz": {
+    "sourceLabel": "Xeljanz",
+    "fields": {
+      "الفئة": "JAK Inhibitor",
+      "الشكل والتركيز": "قرص 5 mg (أو 11 mg ER)",
+      "طريق الإعطاء": "فموي",
+      "دواعي الاستعمال": "RA، PsA، التهاب القولون التقرحي",
+      "أعراض شائعة": "عدوى تنفسية علوية، صداع، إسهال، التهاب البلعوم",
+      "أعراض خطيرة": "عدوى خطيرة (TB، هربس نطاقي)، أورام، MACE، خثار",
+      "موانع الاستعمال": "عدوى خطيرة نشطة، قصور كبدي شديد",
+      "تحذيرات/احتياطات": "فحص TB والتهاب الكبد B، مراقبة CBC والدهون والكبد",
+      "إرشادات المريض": "تجنب اللقاحات الحية، الإبلاغ عن الحمى أو البثور"
+    }
+  },
+  "xarelto 20": {
+    "sourceLabel": "Xarelto 20",
+    "fields": {
+      "الفئة": "DOAC",
+      "الشكل والتركيز": "قرص 20 mg",
+      "طريق الإعطاء": "فموي",
+      "دواعي الاستعمال": "الوقاية من السكتة في NVAF؛ صيانة DVT/PE",
+      "أعراض شائعة": "نزيف خفيف، كدمات، رعاف، دوخة",
+      "أعراض خطيرة": "نزيف حاد، ورم دموي شوكي",
+      "موانع الاستعمال": "نزيف نشط، مرض كبدي شديد مع اعتلال تخثر",
+      "تحذيرات/احتياطات": "عدم الإيقاف المفاجئ، تقييم الكلى",
+      "إرشادات المريض": "يجب تناوله مع الطعام"
+    }
+  },
+  "xarelto 10": {
+    "sourceLabel": "Xarelto 10",
+    "fields": {
+      "الفئة": "DOAC",
+      "الشكل والتركيز": "قرص 10 mg",
+      "طريق الإعطاء": "فموي",
+      "دواعي الاستعمال": "الوقاية من VTE بعد جراحة الورك/الركبة أو الممتدة",
+      "أعراض شائعة": "نزيف خفيف، كدمات، رعاف، دوخة",
+      "أعراض خطيرة": "نزيف حاد، ورم دموي شوكي",
+      "موانع الاستعمال": "نزيف نشط، مرض كبدي شديد مع اعتلال تخثر",
+      "تحذيرات/احتياطات": "عدم الإيقاف المفاجئ، مراقبة الكلى",
+      "إرشادات المريض": "مع أو بدون طعام"
+    }
+  },
+  "xarelto 15": {
+    "sourceLabel": "Xarelto 15",
+    "fields": {
+      "الفئة": "DOAC",
+      "الشكل والتركيز": "قرص 15 mg",
+      "طريق الإعطاء": "فموي",
+      "دواعي الاستعمال": "العلاج الأولي لـ DVT/PE؛ NVAF في القصور الكلوي المتوسط",
+      "أعراض شائعة": "نزيف خفيف، كدمات، رعاف، دوخة",
+      "أعراض خطيرة": "نزيف حاد، ورم دموي شوكي",
+      "موانع الاستعمال": "نزيف نشط، مرض كبدي شديد مع اعتلال تخثر",
+      "تحذيرات/احتياطات": "عدم الإيقاف المفاجئ، مراقبة CrCl",
+      "إرشادات المريض": "يجب تناوله مع الطعام"
+    }
+  },
+  "divinus 10": {
+    "sourceLabel": "Divinus 10",
+    "fields": {
+      "الحالة": "غير مؤكد (تحقق من المخزون)",
+      "التركيز": "10 mg",
+      "ملاحظة": "يتطلب التحقق من العبوة الفعلية في موقع التدريب (غير معروف عالمياً وقد يكون خطأً مطبعياً أو علامة محلية)"
+    }
+  },
+  "jardiance 25": {
+    "sourceLabel": "Jardiance 10 / 25",
+    "fields": {
+      "الفئة": "SGLT2 Inhibitor",
+      "الشكل والتركيز": "قرص (10 mg، 25 mg)",
+      "طريق الإعطاء": "فموي",
+      "دواعي الاستعمال": "السكري من النوع الثاني، فشل القلب، CKD",
+      "أعراض شائعة": "عدوى فطرية تناسلية، UTI، زيادة التبول، عطش، هبوط خفيف",
+      "أعراض خطيرة": "eDKA، نقص الحجم/هبوط الضغط، غرغرينا فورنييه",
+      "موانع الاستعمال": "النوع الأول، قصور كلوي شديد/غسيل، الحساسية",
+      "تحذيرات/احتياطات": "إيقافه قبل الجراحة الكبرى بـ 3 أيام",
+      "إرشادات المريض": "صباحاً، شرب السوائل، النظافة الشخصية"
+    }
+  },
+  "floratil cap.": {
+    "sourceLabel": "Floratil",
+    "fields": {
+      "الفئة": "Probiotic",
+      "الشكل والتركيز": "كبسولة 250 mg",
+      "طريق الإعطاء": "فموي",
+      "دواعي الاستعمال": "الإسهال المعدي الحاد، إسهال المضادات الحيوية",
+      "أعراض شائعة": "انتفاخ خفيف، غازات",
+      "أعراض خطيرة": "فطريات دموية (نادر جداً في نقص المناعة الشديد)",
+      "موانع الاستعمال": "حساسية الخميرة، قسطرة وريدية مركزية، نقص مناعة شديد",
+      "تحذيرات/احتياطات": "عدم مزجه بمشروبات ساخنة جداً (>50°C) أو مثلجة",
+      "إرشادات المريض": "مع ماء فاتر/بارد؛ يمكن أخذه مع المضادات الحيوية"
+    }
+  },
+  "glucerna milk": {
+    "sourceLabel": "Glucerna",
+    "fields": {
+      "الفئة": "Specialized Nutritional Formula",
+      "الشكل والتركيز": "مسحوق/سائل جاهز",
+      "طريق الإعطاء": "فموي",
+      "دواعي الاستعمال": "دعم غذائي وبديل وجبة لمرضى السكري",
+      "أعراض شائعة": "انتفاخ أو غازات خفيفة",
+      "أعراض خطيرة": "لا توجد أعراض كبرى عند الاستخدام الموجه",
+      "موانع الاستعمال": "الجالاكتوزيميا، غير مخصص لـ IV",
+      "تحذيرات/احتياطات": "يحتوي حليباً وصويا، تعديل أدوية السكر",
+      "إرشادات المريض": "يُحضّر بماء بارد/فاتر"
+    }
+  },
+  "fortrans": {
+    "sourceLabel": "Fortrans",
+    "fields": {
+      "الفئة": "Osmotic Laxative",
+      "الشكل والتركيز": "مسحوق محلول (كيس)",
+      "طريق الإعطاء": "فموي",
+      "دواعي الاستعمال": "تنظيف الأمعاء قبل تنظير القولون أو الجراحة",
+      "أعراض شائعة": "غثيان، قيء، انتفاخ/مغص، تهيج شرجي",
+      "أعراض خطيرة": "اضطراب الشوارد، جفاف، شفط (نادر)، حساسية شديدة",
+      "موانع الاستعمال": "انسداد/انثقاب معوي، IBD شديد/تضخم سام، جفاف شديد، علوص",
+      "تحذيرات/احتياطات": "الإماهة، كبار السن، الكلى، فشل القلب",
+      "إرشادات المريض": "إذابة الكيس في 1 لتر ماء وشرب كوب كل 10–15 دقيقة"
+    }
+  },
+  "dilatrend 6.25": {
+    "sourceLabel": "Dilatrend 6.25",
+    "fields": {
+      "الفئة": "Non-selective Beta + Alpha-1 Blocker",
+      "الشكل والتركيز": "أقراص 6.25 mg",
+      "طريق الإعطاء": "فموي",
+      "دواعي الاستعمال": "الضغط، فشل القلب، اختلال البطين الأيسر بعد MI",
+      "أعراض شائعة": "دوخة، هبوط انتصابي، إرهاق، بطء قلب، إسهال",
+      "أعراض خطيرة": "هبوط شديد، حصار AV، تشنج قصبي",
+      "موانع الاستعمال": "ربو شديد، بطء قلب شديد، صدمة، قصور كبدي شديد، حصار AV 2/3",
+      "تحذيرات/احتياطات": "عدم الإيقاف المفاجئ، السكري والربو",
+      "إرشادات المريض": "مع الطعام"
+    }
+  },
+  "dilatrend 25": {
+    "sourceLabel": "Dilatrend 25",
+    "fields": {
+      "الفئة": "Non-selective Beta + Alpha-1 Blocker",
+      "الشكل والتركيز": "أقراص 25 mg",
+      "طريق الإعطاء": "فموي",
+      "ملاحظة": "نفس ملف Dilatrend 6.25 mg بتركيز 25 mg"
+    }
+  },
+  "hypoten 50": {
+    "sourceLabel": "Hypoten 50",
+    "fields": {
+      "الفئة": "Cardioselective β1-Blocker",
+      "الشكل والتركيز": "أقراص 50 mg",
+      "طريق الإعطاء": "فموي",
+      "دواعي الاستعمال": "الضغط، الذبحة المستقرة، بعد MI",
+      "أعراض شائعة": "برودة الأطراف، بطء قلب، إرهاق، دوخة، غثيان",
+      "أعراض خطيرة": "حصار قلبي، هبوط شديد، تفاقم فشل القلب",
+      "موانع الاستعمال": "بطء قلب شديد، صدمة، حصار AV 2/3، فشل قلب غير معاوض",
+      "تحذيرات/احتياطات": "تعديل الجرعة في القصور الكلوي، الفطام التدريجي",
+      "إرشادات المريض": "في نفس الموعد"
+    }
+  },
+  "lopressor 100": {
+    "sourceLabel": "Lopressor 100",
+    "fields": {
+      "الفئة": "Cardioselective β1-Blocker",
+      "الشكل والتركيز": "أقراص 100 mg",
+      "طريق الإعطاء": "فموي",
+      "دواعي الاستعمال": "الضغط، الذبحة، اضطراب النظم، بعد MI",
+      "أعراض شائعة": "دوخة، إرهاق، بطء قلب، اكتئاب خفيف، إسهال",
+      "أعراض خطيرة": "هبوط شديد، حصار قلبي، تفاقم فشل القلب",
+      "موانع الاستعمال": "بطء قلب شديد، حصار متقدم، صدمة، فشل قلب حاد",
+      "تحذيرات/احتياطات": "عدم الإيقاف المفاجئ، السكري والربو",
+      "إرشادات المريض": "مع أو بعد الطعام"
+    }
+  },
+  "inderal 10": {
+    "sourceLabel": "Inderal 10",
+    "fields": {
+      "الفئة": "Non-selective Beta-blocker",
+      "الشكل والتركيز": "أقراص 10 mg",
+      "طريق الإعطاء": "فموي",
+      "دواعي الاستعمال": "الوقاية من الشقيقة، الرعاش، أعراض القلق، فرط الدرق، الضغط، الذبحة",
+      "أعراض شائعة": "إرهاق، دوخة، بطء قلب، برودة الأطراف، كوابيس",
+      "أعراض خطيرة": "تشنج قصبي شديد، حصار قلبي، إخفاء نقص السكر",
+      "موانع الاستعمال": "الربو، COPD شديد، بطء قلب شديد، صدمة، حصار AV",
+      "تحذيرات/احتياطات": "عدم الإيقاف المفاجئ، يعبر BBB",
+      "إرشادات المريض": "إبلاغ الطبيب بتاريخ الربو"
+    }
+  },
+  "inderal 40": {
+    "sourceLabel": "Inderal 40",
+    "fields": {
+      "الفئة": "Non-selective Beta-blocker",
+      "الشكل والتركيز": "أقراص 40 mg",
+      "طريق الإعطاء": "فموي",
+      "ملاحظة": "نفس ملف Inderal 10 mg بتركيز 40 mg"
+    }
+  },
+  "dilzem 60": {
+    "sourceLabel": "Dilzem 60",
+    "fields": {
+      "الفئة": "Non-DHP CCB",
+      "الشكل والتركيز": "أقراص 60 mg",
+      "طريق الإعطاء": "فموي",
+      "دواعي الاستعمال": "الذبحة، الضغط، التحكم بمعدل الرجفان الأذيني",
+      "أعراض شائعة": "وذمة محيطية، صداع، دوخة، بطء قلب، إمساك",
+      "أعراض خطيرة": "حصار AV، هبوط/بطء شديد، تفاقم فشل القلب",
+      "موانع الاستعمال": "العقدة الجيبية، حصار AV 2/3، هبوط شديد، MI حاد مع احتقان",
+      "تحذيرات/احتياطات": "الحذر الشديد مع حاصرات بيتا",
+      "إرشادات المريض": "تجنب الجريبفروت"
+    }
+  },
+  "persantin 75": {
+    "sourceLabel": "Persantin 75",
+    "fields": {
+      "الفئة": "Antiplatelet / Vasodilator",
+      "الشكل والتركيز": "أقراص 75 mg",
+      "طريق الإعطاء": "فموي",
+      "دواعي الاستعمال": "الوقاية من الانصمام الخثاري",
+      "أعراض شائعة": "صداع، دوخة، اضطراب هضمي، إسهال، احمرار",
+      "أعراض خطيرة": "نزيف، تفاقم الذبحة، هبوط ضغط",
+      "موانع الاستعمال": "الحساسية، الحذر الشديد في CAD غير المستقر",
+      "تحذيرات/احتياطات": "هبوط الضغط أو اضطرابات النزيف",
+      "إرشادات المريض": "مع الطعام أو الحليب عند اضطراب المعدة"
+    }
+  },
+  "isordil 5": {
+    "sourceLabel": "Isordil 5",
+    "fields": {
+      "الفئة": "Organic Nitrate",
+      "الشكل والتركيز": "أقراص تحت اللسان 5 mg",
+      "طريق الإعطاء": "تحت اللسان (SL)",
+      "دواعي الاستعمال": "نوبات الذبحة الحادة والوقاية قبل المجهود",
+      "أعراض شائعة": "صداع نابض شديد، دوخة، هبوط انتصابي، احمرار",
+      "أعراض خطيرة": "إغماء، هبوط ضغط مهدد للحياة مع PDE5",
+      "موانع الاستعمال": "مثبطات PDE5، فقر دم شديد، ارتفاع الضغط داخل الجمجمة",
+      "تحذيرات/احتياطات": "الجلوس عند تناول الجرعة",
+      "إرشادات المريض": "تحت اللسان دون مضغ أو بلع؛ الطوارئ إذا استمر الألم بعد 3 أقراص"
+    }
+  },
+  "aldomet 250": {
+    "sourceLabel": "Cynt 0.4",
+    "fields": {
+      "الفئة": "Centrally Acting Antihypertensive",
+      "الشكل والتركيز": "أقراص 0.4 mg",
+      "طريق الإعطاء": "فموي",
+      "دواعي الاستعمال": "ارتفاع الضغط الأساسي الخفيف إلى المتوسط",
+      "تحذيرات/احتياطات": "عدم الإيقاف المفاجئ، الحذر عند القيادة",
+      "أعراض شائعة": "نعاس، دوخة، إرهاق، جفاف الفم، صداع",
+      "أعراض خطيرة": "فقر دم انحلالي، سمية كبدية، اكتئاب",
+      "موانع الاستعمال": "مرض كبدي نشط، مثبطات MAO",
+      "إرشادات المريض": "الفصل عن الحديد بساعتين"
+    }
+  },
+  "isoptin 240": {
+    "sourceLabel": "Isoptin 240",
+    "fields": {
+      "الفئة": "Non-DHP CCB",
+      "الشكل والتركيز": "أقراص SR 240 mg",
+      "طريق الإعطاء": "فموي",
+      "دواعي الاستعمال": "الضغط، الذبحة، SVT/AFib",
+      "أعراض شائعة": "إمساك، دوخة، صداع، غثيان، بطء قلب، وذمة خفيفة",
+      "أعراض خطيرة": "حصار AV شديد، فشل قلب، هبوط شديد",
+      "موانع الاستعمال": "فشل قلب انقباضي، حصار AV 2/3، العقدة الجيبية، هبوط شديد",
+      "تحذيرات/احتياطات": "تجنب دمجه مع حاصرات بيتا IV، الكبد",
+      "إرشادات المريض": "مع الطعام، زيادة الألياف والسوائل، عدم السحق"
+    }
+  },
+  "cordarone 200": {
+    "sourceLabel": "Cordaron 200",
+    "fields": {
+      "الفئة": "Class III Antiarrhythmic",
+      "الشكل والتركيز": "أقراص 200 mg",
+      "طريق الإعطاء": "فموي",
+      "دواعي الاستعمال": "اضطرابات النظم البطينية والأذينية المهددة للحياة",
+      "أعراض شائعة": "غثيان، فقدان الشهية، تحسس ضوئي، تلون الجلد، بطء قلب",
+      "أعراض خطيرة": "تليف رئوي، سمية كبدية، خلل الدرق، رواسب قرنية، حصار قلبي",
+      "موانع الاستعمال": "بطء قلب شديد، حصار AV متقدم، مرض درقي غير مضبوط، الحمل/الإرضاع، حساسية اليود",
+      "تحذيرات/احتياطات": "مراقبة الرئة والكبد والدرق والعين؛ عمر نصفي طويل جداً",
+      "إرشادات المريض": "واقي شمسي، تجنب الجريبفروت، مع الطعام"
+    }
+  },
+  "dilzem 90": {
+    "sourceLabel": "Dilzem 90",
+    "fields": {
+      "الفئة": "Non-DHP CCB",
+      "الشكل والتركيز": "أقراص SR/CD 90 mg",
+      "طريق الإعطاء": "فموي",
+      "ملاحظة": "نفس ملف Dilzem 60 mg بصيغة ممتدة 90 mg"
+    }
+  },
+  "minirin 120": {
+    "sourceLabel": "Minirin 60 / 120",
+    "fields": {
+      "الفئة": "ADH Analogue",
+      "الشكل والتركيز": "قرص ذائب تحت اللسان (60 mcg، 120 mcg)",
+      "طريق الإعطاء": "تحت اللسان",
+      "دواعي الاستعمال": "السكري الكاذب المركزي، السلس الليلي، البوال الليلي",
+      "أعراض خطيرة": "نقص الصوديوم، التسمم المائي، نوبات صرع",
+      "موانع الاستعمال": "العطاش النفسي، نقص الصوديوم، CrCl < 50، فشل قلب، SIADH",
+      "تحذيرات/احتياطات": "تقييد السوائل من ساعة قبل الجرعة حتى 8 ساعات بعدها",
+      "إرشادات المريض": "يذوب تحت اللسان دون ماء"
+    }
+  },
+  "amoxil 500": {
+    "sourceLabel": "Amoxil 500",
+    "fields": {
+      "الفئة": "Aminopenicillin",
+      "الشكل والتركيز": "كبسولة 500 mg",
+      "طريق الإعطاء": "فموي",
+      "دواعي الاستعمال": "التهابات بكتيرية (تنفسية، أذن، جيوب، H. pylori، أسنان، جلد)",
+      "أعراض شائعة": "إسهال، غثيان، قيء، طفح خفيف، داء المبيضات",
+      "أعراض خطيرة": "تأق، C. difficile، SJS/TEN",
+      "موانع الاستعمال": "حساسية شديدة للبنسلين أو بيتا لاكتام",
+      "تحذيرات/احتياطات": "تعديل الكلى، طفح في كثرة الوحيدات",
+      "إرشادات المريض": "إكمال الكورس، مع أو بدون طعام"
+    }
+  },
+  "doxydar 100": {
+    "sourceLabel": "Doxydar 100",
+    "fields": {
+      "الفئة": "Tetracycline Antibiotic",
+      "الشكل والتركيز": "كبسولة 100 mg",
+      "طريق الإعطاء": "فموي",
+      "دواعي الاستعمال": "عدوى تنفسية، حب الشباب، STIs، الحمى المالطية",
+      "أعراض شائعة": "غثيان، حرقة، إسهال، تحسس ضوئي",
+      "أعراض خطيرة": "تقرح/التهاب المريء، ارتفاع الضغط داخل الجمجمة، C. difficile",
+      "موانع الاستعمال": "الحساسية، أقل من 8 سنوات، الحمل (الثلث 2/3)",
+      "تحذيرات/احتياطات": "تلون الأسنان وتثبيط نمو العظام في الأطفال",
+      "إرشادات المريض": "كوب ماء كامل والبقاء منتصباً 30 دقيقة، الفصل عن الألبان/الحديد"
+    }
+  },
+  "zinnat 500": {
+    "sourceLabel": "Zinnat 500",
+    "fields": {
+      "الفئة": "2nd-Gen Cephalosporin",
+      "الشكل والتركيز": "قرص مغلف 500 mg",
+      "طريق الإعطاء": "فموي",
+      "دواعي الاستعمال": "CAP، التهاب الشعب، الجيوب، اللوزتين، UTI، لايم",
+      "أعراض شائعة": "إسهال، غثيان، قيء، ألم بطني، صداع، فرط نمو فطري",
+      "أعراض خطيرة": "تأق، التهاب القولون C. difficile، فقر دم انحلالي",
+      "موانع الاستعمال": "الحساسية للسيفالوسبورين/بيتا لاكتام",
+      "تحذيرات/احتياطات": "تعديل الجرعة في CrCl < 30",
+      "إرشادات المريض": "مع الطعام، يُبلع كاملاً"
+    }
+  },
+  "klacid 500": {
+    "sourceLabel": "Klacid 500",
+    "fields": {
+      "الفئة": "Macrolide Antibiotic",
+      "الشكل والتركيز": "قرص مغلف/XL 500 mg",
+      "طريق الإعطاء": "فموي",
+      "دواعي الاستعمال": "عدوى تنفسية، H. pylori، جلد، ذات الرئة اللانمطية",
+      "أعراض شائعة": "طعم معدني/مر، غثيان، إسهال، مغص، صداع",
+      "أعراض خطيرة": "إطالة QT، سمية كبدية، تداخلات شديدة",
+      "موانع الاستعمال": "إطالة QT، فشل كبدي+كلوي، كولشيسين، سيمفاستاتين/لوفاستاتين، إرغوت",
+      "تحذيرات/احتياطات": "CAD، نقص البوتاسيوم/المغنيسيوم، كبار السن",
+      "إرشادات المريض": "الإبلاغ عن الخفقان أو اليرقان"
+    }
+  },
+  "daktarin o/gel": {
+    "sourceLabel": "Daktarin O/gel",
+    "fields": {
+      "الفئة": "Imidazole Antifungal",
+      "الشكل والتركيز": "جل فموي 20 mg/g (2%)",
+      "طريق الإعطاء": "فموي/موضعي",
+      "دواعي الاستعمال": "داء المبيضات الفموي",
+      "أعراض شائعة": "غثيان، قيء، انزعاج فموي، جفاف، تغير التذوق",
+      "أعراض خطيرة": "خطر الاختناق في الرضع، نزيف شديد مع الوارفارين",
+      "موانع الاستعمال": "الرضع < 4 أشهر، خلل الكبد، الوارفارين دون مراقبة، سيمفاستاتين، سيسابرايد",
+      "تحذيرات/احتياطات": "وضعه بكميات صغيرة في مقدمة الفم للرضع",
+      "إرشادات المريض": "بعد الطعام، إبقاؤه في الفم أطول فترة ممكنة"
+    }
+  },
+  "balkatrin tab": {
+    "sourceLabel": "Balkatrin tab",
+    "fields": {
+      "الفئة": "Sulfonamide + Trimethoprim",
+      "الشكل والتركيز": "قرص (400/80 أو Forte 800/160 mg)",
+      "طريق الإعطاء": "فموي",
+      "دواعي الاستعمال": "UTI، التهاب الشعب، PJP، إسهال المسافر",
+      "أعراض شائعة": "غثيان، قيء، فقدان الشهية، طفح، تحسس ضوئي",
+      "أعراض خطيرة": "فرط بوتاسيوم الدم، SJS/TEN، اعتلالات دم، بيلة بلورية",
+      "موانع الاستعمال": "الحساسية، فشل كبدي/كلوي شديد، فقر دم ضخم الأرومات، الرضع < شهرين",
+      "تحذيرات/احتياطات": "أواخر الحمل، G6PD، البوتاسيوم والكلى",
+      "إرشادات المريض": "إكثار الماء، واقي شمسي"
+    }
+  },
+  "myogesic": {
+    "sourceLabel": "Myogesic",
+    "fields": {
+      "الفئة": "Muscle Relaxant + Analgesic",
+      "الشكل والتركيز": "قرص (35 mg / 450 mg)",
+      "طريق الإعطاء": "فموي",
+      "دواعي الاستعمال": "التشنجات العضلية المؤلمة، صداع التوتر، ألم الظهر",
+      "أعراض شائعة": "جفاف الفم، نعاس، دوخة، تشوش الرؤية، إمساك، احتباس بولي",
+      "أعراض خطيرة": "سمية كبدية (من الباراسيتامول)، هذيان في كبار السن",
+      "موانع الاستعمال": "الزرق، BPH/احتباس بولي، الوهن العضلي، انسداد GI، قصور كبدي شديد",
+      "تحذيرات/احتياطات": "تجنب جمع منتجات الباراسيتامول (حد أقصى 4 g/يوم)",
+      "إرشادات المريض": "تجنب القيادة والكحول"
+    }
+  },
+  "hydroxyurea": {
+    "sourceLabel": "Hydroxyurea",
+    "fields": {
+      "الفئة": "Antimetabolite / Cytotoxic",
+      "الشكل والتركيز": "كبسولة 500 mg",
+      "طريق الإعطاء": "فموي",
+      "دواعي الاستعمال": "فقر الدم المنجلي، CML، كثرة الحمر، كثرة الصفيحات",
+      "أعراض شائعة": "إرهاق، غثيان، تصبغ الجلد/الأظافر، تقرحات فموية",
+      "أعراض خطيرة": "تثبيط نقي العظم الشديد، أورام ثانوية، تقرحات الساق",
+      "موانع الاستعمال": "تثبيط نخاع ملحوظ، الحمل والإرضاع",
+      "تحذيرات/احتياطات": "دواء عالي الخطورة، مراقبة CBC، واقي شمسي",
+      "إرشادات المريض": "بلعها كاملة، منع حمل فعال، الإبلاغ عن الحمى/النزيف"
+    }
+  },
+  "brufen 400": {
+    "sourceLabel": "Brufen 400",
+    "fields": {
+      "الفئة": "NSAID",
+      "الشكل والتركيز": "قرص مغلف 400 mg",
+      "طريق الإعطاء": "فموي",
+      "دواعي الاستعمال": "ألم خفيف-متوسط، حمى، عسر الطمث، RA، OA",
+      "أعراض شائعة": "عسر هضم، حرقة، غثيان، ألم بطني، دوخة",
+      "أعراض خطيرة": "نزيف/قرحة GI، قصور كلوي حاد، أحداث قلبية خثارية",
+      "موانع الاستعمال": "قرحة/نزيف نشط، ربو NSAIDs، فشل قلب/كلية/كبد شديد، الثلث 3",
+      "تحذيرات/احتياطات": "أقل جرعة لأقصر مدة",
+      "إرشادات المريض": "مع الطعام أو الحليب"
+    }
+  },
+  "methotrexate 2.5": {
+    "sourceLabel": "Methotrexate 2.5",
+    "fields": {
+      "الفئة": "DMARD / Folate Antimetabolite",
+      "الشكل والتركيز": "قرص 2.5 mg",
+      "طريق الإعطاء": "فموي",
+      "دواعي الاستعمال": "RA، الصدفية، PsA، أورام معينة",
+      "أعراض شائعة": "غثيان، التهاب الفم، إرهاق، ثعلبة خفيفة، ارتفاع LFTs",
+      "أعراض خطيرة": "سمية قاتلة عند الجرعة اليومية العرضية، تثبيط نخاع، تليف رئوي/كبدي",
+      "موانع الاستعمال": "الحمل والإرضاع، مرض كبدي/كلوي شديد، عدوى شديدة",
+      "تحذيرات/احتياطات": "مرة واحدة أسبوعياً فقط لغير الأورام، مشاركة حمض الفوليك",
+      "إرشادات المريض": "الالتزام باليوم الأسبوعي المحدد، تجنب الكحول"
+    }
+  },
+  "diclogesic tab": {
+    "sourceLabel": "Diclogesic tab",
+    "fields": {
+      "الفئة": "NSAID",
+      "الشكل والتركيز": "قرص معوي/مغلف (50 mg أو 75/100 mg SR)",
+      "طريق الإعطاء": "فموي",
+      "دواعي الاستعمال": "ألم حاد، OA، RA، التهاب الفقار، عسر الطمث، بعد الجراحة",
+      "أعراض شائعة": "اضطراب GI، غثيان، عسر هضم، دوخة، صداع",
+      "أعراض خطيرة": "قرحة/نزيف، خطر قلبي أعلى، قصور كلوي، سمية كبدية",
+      "موانع الاستعمال": "مرض قلبي/دماغي إقفاري مثبت، فشل قلب، قرحة نشطة، الثلث 3",
+      "تحذيرات/احتياطات": "الحذر القلبي الوعائي",
+      "إرشادات المريض": "مع أو بعد الطعام، عدم دمجه مع NSAIDs أخرى"
+    }
+  },
+  "zyloric 100": {
+    "sourceLabel": "Zyloric",
+    "fields": {
+      "الفئة": "Xanthine Oxidase Inhibitor",
+      "الشكل والتركيز": "قرص (100، 300 mg)",
+      "طريق الإعطاء": "فموي",
+      "دواعي الاستعمال": "الوقاية من النقرس، فرط حمض اليوريك، حصى الأوكسالات",
+      "أعراض شائعة": "طفح خفيف، غثيان، إسهال، ارتفاع LFTs، نوبة نقرس أولية",
+      "أعراض خطيرة": "SJS/TEN، DRESS، متلازمة فرط الحساسية، سمية كبدية",
+      "موانع الاستعمال": "الحساسية؛ لا يُبدأ أثناء نوبة حادة",
+      "تحذيرات/احتياطات": "HLA-B*5801، تعديل CKD، الإماهة",
+      "إرشادات المريض": "بعد الوجبات مع ماء وفير"
+    }
+  },
+  "colchicine": {
+    "sourceLabel": "Colchicine",
+    "fields": {
+      "الفئة": "Anti-gout",
+      "الشكل والتركيز": "قرص (0.5 أو 0.6 mg)",
+      "طريق الإعطاء": "فموي",
+      "دواعي الاستعمال": "نوبة النقرس الحادة، الوقاية، FMF، التهاب التامور",
+      "أعراض شائعة": "إسهال، غثيان، قيء، مغص",
+      "أعراض خطيرة": "تثبيط نخاع، اعتلال عضلي/انحلال الربيدات، اعتلال عصبي",
+      "موانع الاستعمال": "مثبطات CYP3A4/P-gp القوية مع قصور كلوي/كبدي",
+      "تحذيرات/احتياطات": "مؤشر علاجي ضيق، تعديل الكلى/الكبد وكبار السن",
+      "إرشادات المريض": "عند أول علامة للنوبة، تجنب الجريبفروت"
+    }
+  },
+  "b.aspirin": {
+    "sourceLabel": "B. Aspirin",
+    "fields": {
+      "الفئة": "Antiplatelet / NSAID",
+      "الشكل والتركيز": "قرص معوي (75، 81، 100 mg)",
+      "طريق الإعطاء": "فموي",
+      "دواعي الاستعمال": "الوقاية الثانوية من MI والسكتة وTIA والذبحة",
+      "أعراض شائعة": "عسر هضم، حرقة، تهيج خفيف، كدمات",
+      "أعراض خطيرة": "قرحة/نزيف GI، نزيف داخل الجمجمة، تشنج قصبي، راي",
+      "موانع الاستعمال": "نزيف نشط، اضطراب نزفي شديد، حساسية، أطفال مع عدوى فيروسية",
+      "تحذيرات/احتياطات": "كبار السن، مضادات التخثر، الثلث 3 بجرعات أعلى",
+      "إرشادات المريض": "مع الطعام/الحليب، بلع المعوي كاملاً"
+    }
+  },
+  "revanin tab": {
+    "sourceLabel": "Revanin tab",
+    "fields": {
+      "الفئة": "Analgesic & Antipyretic",
+      "الشكل والتركيز": "قرص 500 mg",
+      "طريق الإعطاء": "فموي",
+      "دواعي الاستعمال": "ألم خفيف-متوسط، حمى",
+      "أعراض شائعة": "غثيان/طفح خفيف نادر",
+      "أعراض خطيرة": "سمية كبدية/فشل كبدي حاد في الجرعة الزائدة، SJS/TEN",
+      "موانع الاستعمال": "قصور كبدي شديد، الحساسية",
+      "تحذيرات/احتياطات": "الانتباه للباراسيتامول الخفي في أدوية البرد والكحول",
+      "إرشادات المريض": "حد أقصى 4 g/يوم"
+    }
+  },
+  "tegretol 200": {
+    "sourceLabel": "Tegretol 200",
+    "fields": {
+      "الفئة": "Anticonvulsant",
+      "الشكل والتركيز": "قرص 200 mg",
+      "طريق الإعطاء": "فموي",
+      "دواعي الاستعمال": "الصرع، الألم العصبي الثلاثي التوائم، ثنائي القطب",
+      "أعراض شائعة": "دوخة، نعاس، ترنح، ازدواج الرؤية، غثيان، نقص الصوديوم",
+      "أعراض خطيرة": "فقر دم لاتنسجي، ندرة المحببات، SJS/TEN، سمية كبدية، SIADH",
+      "موانع الاستعمال": "تثبيط نخاع، حصار AV، مثبطات MAO، حساسية TCAs",
+      "تحذيرات/احتياطات": "HLA-B*1502، مراقبة CBC/LFTs/الصوديوم، عدم الإيقاف المفاجئ",
+      "إرشادات المريض": "مع الطعام، وسيلة منع حمل إضافية غير هرمونية"
+    }
+  },
+  "neurontin 300": {
+    "sourceLabel": "Neurontin 300",
+    "fields": {
+      "الفئة": "Gabapentinoid",
+      "الشكل والتركيز": "كبسولة 300 mg",
+      "طريق الإعطاء": "فموي",
+      "دواعي الاستعمال": "ألم عصبي، مساعد في النوبات البؤرية",
+      "أعراض شائعة": "نعاس، دوخة، ترنح، وذمة محيطية، زيادة الوزن",
+      "أعراض خطيرة": "تثبيط تنفسي، أفكار انتحارية، وذمة وعائية",
+      "موانع الاستعمال": "الحساسية",
+      "تحذيرات/احتياطات": "تعديل CrCl < 60، فطام تدريجي ≥ أسبوع",
+      "إرشادات المريض": "الفصل عن مضادات الحموضة بساعتين"
+    }
+  },
+  "sandostatin 20": {
+    "sourceLabel": "Somatulin 120",
+    "fields": {
+      "الفئة": "Somatostatin Analog",
+      "الشكل والتركيز": "حقنة مسبقة التعبئة 120 mg",
+      "طريق الإعطاء": "تحت الجلد العميق (SC)",
+      "دواعي الاستعمال": "ضخامة النهايات، أورام NET، متلازمة السرطاوية",
+      "إرشادات المريض": "يُعطى كل 4 أسابيع بواسطة مختص",
+      "أعراض شائعة": "إسهال، ألم بطني، غثيان، حصى المرارة، ألم الحقن",
+      "أعراض خطيرة": "بطء قلب، اضطراب السكر، قصور الدرق، نقص B12",
+      "موانع الاستعمال": "الحساسية",
+      "تحذيرات/احتياطات": "مراقبة السكر وTSH وB12 والنبض والمرارة"
+    }
+  },
+  "galvus 50": {
+    "sourceLabel": "Galvus 50",
+    "fields": {
+      "الفئة": "DPP-4 Inhibitor",
+      "الشكل والتركيز": "قرص 50 mg",
+      "طريق الإعطاء": "فموي",
+      "دواعي الاستعمال": "السكري من النوع الثاني",
+      "أعراض شائعة": "صداع، دوخة، التهاب البلعوم، رعاش، غثيان",
+      "أعراض خطيرة": "خلل كبدي، التهاب البنكرياس الحاد، وذمة وعائية، ألم مفصلي",
+      "موانع الاستعمال": "الحساسية، ALT/AST > 3× ULN",
+      "تحذيرات/احتياطات": "مراقبة LFTs إلزامية، تعديل في القصور الكلوي",
+      "إرشادات المريض": "مع أو بدون طعام، الإبلاغ عن ألم البطن أو اليرقان"
+    }
+  },
+  "trajenta 5": {
+    "sourceLabel": "Trajenta 5",
+    "fields": {
+      "الفئة": "DPP-4 Inhibitor",
+      "الشكل والتركيز": "قرص 5 mg",
+      "طريق الإعطاء": "فموي",
+      "دواعي الاستعمال": "السكري من النوع الثاني",
+      "أعراض شائعة": "التهاب البلعوم، سعال، إسهال، صداع",
+      "أعراض خطيرة": "التهاب البنكرياس الحاد، حساسية شديدة، فقاعاني، ألم مفصلي",
+      "موانع الاستعمال": "الحساسية، النوع الأول، DKA",
+      "تحذيرات/احتياطات": "تاريخ التهاب البنكرياس، خفض جرعة السلفونيل يوريا/الأنسولين",
+      "إرشادات المريض": "مرة يومياً في أي وقت"
+    }
+  },
+  "innohep 10000": {
+    "sourceLabel": "Innohep",
+    "fields": {
+      "الفئة": "LMWH",
+      "الشكل والتركيز": "حقنة مسبقة التعبئة (10,000 / 14,000 IU)",
+      "طريق الإعطاء": "تحت الجلد (SC)",
+      "دواعي الاستعمال": "علاج DVT/PE، الوقاية من VTE، خثار السرطان",
+      "أعراض شائعة": "كدمات/ورم دموي، نزيف خفيف، ارتفاع عابر في LFTs",
+      "أعراض خطيرة": "نزيف حاد، HIT، ورم دموي شوكي، فرط البوتاسيوم",
+      "موانع الاستعمال": "نزيف نشط، تاريخ HIT، الحساسية للهيبارين/الكبريتيت",
+      "تحذيرات/احتياطات": "مراقبة الصفائح والهيموغلوبين والكلى",
+      "إرشادات المريض": "عدم تفريغ الهواء وعدم فرك موضع الحقن"
+    }
+  },
+  "innohep 14000": {
+    "sourceLabel": "Innohep",
+    "fields": {
+      "الفئة": "LMWH",
+      "الشكل والتركيز": "حقنة مسبقة التعبئة (10,000 / 14,000 IU)",
+      "طريق الإعطاء": "تحت الجلد (SC)",
+      "دواعي الاستعمال": "علاج DVT/PE، الوقاية من VTE، خثار السرطان",
+      "أعراض شائعة": "كدمات/ورم دموي، نزيف خفيف، ارتفاع عابر في LFTs",
+      "أعراض خطيرة": "نزيف حاد، HIT، ورم دموي شوكي، فرط البوتاسيوم",
+      "موانع الاستعمال": "نزيف نشط، تاريخ HIT، الحساسية للهيبارين/الكبريتيت",
+      "تحذيرات/احتياطات": "مراقبة الصفائح والهيموغلوبين والكلى",
+      "إرشادات المريض": "عدم تفريغ الهواء وعدم فرك موضع الحقن"
+    }
+  },
+  "entresto 50": {
+    "sourceLabel": "Entresto",
+    "fields": {
+      "الفئة": "ARNI",
+      "الشكل والتركيز": "أقراص مغلفة (50، 100، 200 mg)",
+      "طريق الإعطاء": "فموي",
+      "دواعي الاستعمال": "فشل القلب المزمن (HFrEF)",
+      "أعراض شائعة": "هبوط ضغط، فرط البوتاسيوم، سعال، دوخة، قصور كلوي خفيف",
+      "أعراض خطيرة": "وذمة وعائية، هبوط شديد، AKI، فرط بوتاسيوم شديد، سمية جنينية",
+      "موانع الاستعمال": "مثبط ACE أو خلال 36 ساعة منه، تاريخ وذمة وعائية، الحمل، أليسكيرين",
+      "تحذيرات/احتياطات": "مراقبة الضغط والبوتاسيوم والكرياتينين",
+      "إرشادات المريض": "فترة غسيل 36 ساعة من ACEi، الإيقاف الفوري عند تورم الوجه/اللسان"
+    }
+  },
+  "entresto 100": {
+    "sourceLabel": "Entresto",
+    "fields": {
+      "الفئة": "ARNI",
+      "الشكل والتركيز": "أقراص مغلفة (50، 100، 200 mg)",
+      "طريق الإعطاء": "فموي",
+      "دواعي الاستعمال": "فشل القلب المزمن (HFrEF)",
+      "أعراض شائعة": "هبوط ضغط، فرط البوتاسيوم، سعال، دوخة، قصور كلوي خفيف",
+      "أعراض خطيرة": "وذمة وعائية، هبوط شديد، AKI، فرط بوتاسيوم شديد، سمية جنينية",
+      "موانع الاستعمال": "مثبط ACE أو خلال 36 ساعة منه، تاريخ وذمة وعائية، الحمل، أليسكيرين",
+      "تحذيرات/احتياطات": "مراقبة الضغط والبوتاسيوم والكرياتينين",
+      "إرشادات المريض": "فترة غسيل 36 ساعة من ACEi، الإيقاف الفوري عند تورم الوجه/اللسان"
+    }
+  },
+  "entresto 200": {
+    "sourceLabel": "Entresto",
+    "fields": {
+      "الفئة": "ARNI",
+      "الشكل والتركيز": "أقراص مغلفة (50، 100، 200 mg)",
+      "طريق الإعطاء": "فموي",
+      "دواعي الاستعمال": "فشل القلب المزمن (HFrEF)",
+      "أعراض شائعة": "هبوط ضغط، فرط البوتاسيوم، سعال، دوخة، قصور كلوي خفيف",
+      "أعراض خطيرة": "وذمة وعائية، هبوط شديد، AKI، فرط بوتاسيوم شديد، سمية جنينية",
+      "موانع الاستعمال": "مثبط ACE أو خلال 36 ساعة منه، تاريخ وذمة وعائية، الحمل، أليسكيرين",
+      "تحذيرات/احتياطات": "مراقبة الضغط والبوتاسيوم والكرياتينين",
+      "إرشادات المريض": "فترة غسيل 36 ساعة من ACEi، الإيقاف الفوري عند تورم الوجه/اللسان"
+    }
+  },
+  "warfarin 5": {
+    "sourceLabel": "Warfarin 5",
+    "fields": {
+      "الفئة": "Oral Anticoagulant (VKA)",
+      "الشكل والتركيز": "قرص 5 mg",
+      "طريق الإعطاء": "فموي",
+      "دواعي الاستعمال": "DVT، PE، الرجفان الأذيني، صمامات القلب",
+      "أعراض شائعة": "نزيف لثة/أنف، كدمات",
+      "أعراض خطيرة": "نزيف داخلي/دماغي، نخر جلدي",
+      "موانع الاستعمال": "نزيف نشط، الحمل، ضغط شديد غير مضبوط",
+      "تحذيرات/احتياطات": "مراقبة INR المستمرة",
+      "إرشادات المريض": "الثبات على الخضروات الورقية، الإبلاغ عن النزيف"
+    }
+  },
+  "trigless 200": {
+    "sourceLabel": "Trigless 200",
+    "fields": {
+      "الفئة": "Fibrate",
+      "الشكل والتركيز": "كبسولة 200 mg",
+      "طريق الإعطاء": "فموي",
+      "دواعي الاستعمال": "فرط ثلاثي الغليسريد الشديد، عسر شحميات الدم",
+      "أعراض شائعة": "اضطراب GI، صداع",
+      "أعراض خطيرة": "اعتلال عضلي/انحلال الربيدات، ارتفاع LFTs، حصى المرارة",
+      "موانع الاستعمال": "قصور كبدي/كلوي شديد، مرض مراري سابق",
+      "تحذيرات/احتياطات": "مراقبة الكبد والكلى والدهون",
+      "إرشادات المريض": "مع الوجبات، الإبلاغ عن ألم العضلات"
+    }
+  },
+  "digoxin 0.25": {
+    "sourceLabel": "Digoxin 0.25",
+    "fields": {
+      "الفئة": "Cardiac Glycoside",
+      "الشكل والتركيز": "قرص 0.25 mg",
+      "طريق الإعطاء": "فموي",
+      "دواعي الاستعمال": "فشل القلب المزمن، التحكم بمعدل AFib",
+      "أعراض شائعة": "غثيان، دوخة، فقدان الشهية، صداع",
+      "أعراض خطيرة": "سمية الديجوكسين (اضطراب نظم، بطء شديد، هالات صفراء-خضراء)",
+      "موانع الاستعمال": "الرجفان البطيني، حصار AV شديد",
+      "تحذيرات/احتياطات": "مؤشر علاجي ضيق، الكلى والبوتاسيوم والمستوى",
+      "إرشادات المريض": "فحص النبض قبل الجرعة (تأجيلها إذا < 60/د)"
+    }
+  },
+  "angiotec 10": {
+    "sourceLabel": "Angiotec",
+    "fields": {
+      "الفئة": "ACE Inhibitor",
+      "الشكل والتركيز": "أقراص (5، 10، 20 mg)",
+      "طريق الإعطاء": "فموي",
+      "دواعي الاستعمال": "الضغط، فشل القلب الاحتقاني",
+      "أعراض شائعة": "سعال جاف مستمر، دوخة، هبوط انتصابي، فرط البوتاسيوم",
+      "أعراض خطيرة": "وذمة وعائية، فشل كلوي حاد",
+      "موانع الاستعمال": "الحمل، وذمة وعائية سابقة مع ACEi، تضيق الشريان الكلوي الثنائي",
+      "تحذيرات/احتياطات": "الكرياتينين والبوتاسيوم",
+      "إرشادات المريض": "النهوض ببطء، طلب العناية عند تورم الشفاه/الوجه"
+    }
+  },
+  "diovan 160": {
+    "sourceLabel": "Diovan 160",
+    "fields": {
+      "الفئة": "ARB",
+      "الشكل والتركيز": "قرص 160 mg",
+      "طريق الإعطاء": "فموي",
+      "دواعي الاستعمال": "الضغط، فشل القلب، بعد MI",
+      "أعراض شائعة": "دوخة، هبوط ضغط، فرط البوتاسيوم",
+      "أعراض خطيرة": "قصور كلوي، وذمة وعائية (أقل من ACEi)",
+      "موانع الاستعمال": "الحمل، قصور كبدي شديد، تليف صفراوي/ركود",
+      "تحذيرات/احتياطات": "الكلى والبوتاسيوم والضغط",
+      "إرشادات المريض": "عدم الإيقاف المفاجئ، إبلاغ الطبيب عند التخطيط للحمل"
+    }
+  },
+  "lasix 40": {
+    "sourceLabel": "Lasix 40",
+    "fields": {
+      "الفئة": "Loop Diuretic",
+      "الشكل والتركيز": "قرص 40 mg",
+      "طريق الإعطاء": "فموي",
+      "دواعي الاستعمال": "الوذمة (القلب، الكلى، الكبد)، الضغط",
+      "أعراض شائعة": "زيادة التبول، نقص البوتاسيوم/الصوديوم، جفاف، دوخة",
+      "أعراض خطيرة": "سمية أذنية، فشل كلوي حاد، اضطراب شوارد شديد",
+      "موانع الاستعمال": "انقطاع البول، الحساسية الشديدة",
+      "تحذيرات/احتياطات": "الشوارد والكلى والضغط",
+      "إرشادات المريض": "صباحاً لتجنب التبول الليلي"
+    }
+  },
+  "aldactone 25": {
+    "sourceLabel": "Aldacton",
+    "fields": {
+      "الفئة": "Potassium-sparing Diuretic",
+      "الشكل والتركيز": "أقراص (25، 50 mg)",
+      "طريق الإعطاء": "فموي",
+      "دواعي الاستعمال": "فشل القلب المزمن، الضغط، الوذمة، فرط الألدوستيرونية",
+      "أعراض شائعة": "فرط البوتاسيوم، دوخة، اضطراب الطمث، تثدي",
+      "أعراض خطيرة": "فرط بوتاسيوم شديد، فشل كلوي حاد",
+      "موانع الاستعمال": "فرط البوتاسيوم، انقطاع البول، قصور كلوي حاد، أديسون",
+      "تحذيرات/احتياطات": "البوتاسيوم والكلى",
+      "إرشادات المريض": "مع الطعام، تجنب بدائل الملح"
+    }
+  },
+  "aldactone 50": {
+    "sourceLabel": "Aldacton",
+    "fields": {
+      "الفئة": "Potassium-sparing Diuretic",
+      "الشكل والتركيز": "أقراص (25، 50 mg)",
+      "طريق الإعطاء": "فموي",
+      "دواعي الاستعمال": "فشل القلب المزمن، الضغط، الوذمة، فرط الألدوستيرونية",
+      "أعراض شائعة": "فرط البوتاسيوم، دوخة، اضطراب الطمث، تثدي",
+      "أعراض خطيرة": "فرط بوتاسيوم شديد، فشل كلوي حاد",
+      "موانع الاستعمال": "فرط البوتاسيوم، انقطاع البول، قصور كلوي حاد، أديسون",
+      "تحذيرات/احتياطات": "البوتاسيوم والكلى",
+      "إرشادات المريض": "مع الطعام، تجنب بدائل الملح"
+    }
+  },
+  "modrex 25": {
+    "sourceLabel": "Modrex 25",
+    "fields": {
+      "الحالة": "غير مؤكد (تحقق من العبوة)",
+      "التركيز": "25 mg",
+      "ملاحظة": "يتطلب التحقق من الصندوق الفعلي في الصيدلية (إملاء غير قياسي وقد يشير إلى Moduretic أو HCTZ 25 mg)"
+    }
+  },
+  "stugeron 75": {
+    "sourceLabel": "Stugeron 75",
+    "fields": {
+      "الفئة": "H1-Antihistamine / CCB",
+      "الشكل والتركيز": "كبسولة 75 mg",
+      "طريق الإعطاء": "فموي",
+      "دواعي الاستعمال": "الدوار، دوار الحركة، اضطرابات الأوعية المحيطية",
+      "أعراض شائعة": "نعاس، إرهاق، جفاف الفم، زيادة الوزن",
+      "أعراض خطيرة": "أعراض خارج هرمية (شبيهة بباركنسون) مع الاستخدام المطول",
+      "موانع الاستعمال": "باركنسون، البورفيريا، الحساسية",
+      "تحذيرات/احتياطات": "كبار السن في العلاج الطويل",
+      "إرشادات المريض": "بعد الطعام، تجنب القيادة عند النعاس"
+    }
+  }
+};
+
+    window.getShifaExtraNotes = function (drug) {
+      if (!drug || !window.SHIFA_EXTRA_NOTES) return null;
+      const candidates = [
+        String(drug.name || "").toLowerCase().trim(),
+        String(drug.sci || "").toLowerCase().trim()
+      ];
+      for (const c of candidates) {
+        if (window.SHIFA_EXTRA_NOTES[c]) return window.SHIFA_EXTRA_NOTES[c];
+      }
+      for (const [k, v] of Object.entries(window.SHIFA_EXTRA_NOTES)) {
+        if (candidates.some(c => c.includes(k) || k.includes(c.split(" ")[0]))) {
+          return v;
+        }
+      }
+      return null;
+    };
+    window.SHIFA_INTERACTIONS = [
+      { pair: ["warfarin", "aspirin"], level: "danger", ar: "تداخل خطير: زيادة شديدة في خطر النزيف.", en: "Major: High risk of bleeding." },
+      { pair: ["warfarin", "metronidazole"], level: "danger", ar: "تداخل قوي: يرفع INR وخطر النزيف.", en: "Major: Increases INR and bleeding risk." },
+      { pair: ["warfarin", "miconazole"], level: "danger", ar: "تداخل خطير جداً: الميكونازول يضاعف مفعول الوارفارين.", en: "Major: Markedly potentiates warfarin." },
+      { pair: ["warfarin", "ibuprofen"], level: "danger", ar: "تداخل قوي: خطر مرتفع لنزيف المعدة.", en: "Major: Elevated GI bleeding risk." },
+      { pair: ["warfarin", "enoxaparin"], level: "danger", ar: "تداخل قوي: جمع مميعات يزيد خطر النزيف.", en: "Major: Additive bleeding risk." },
+      { pair: ["allopurinol", "azathioprine"], level: "danger", ar: "تداخل خطير جداً: سمية شديدة لنخاع العظم.", en: "Major: Severe myelosuppression." },
+      { pair: ["clopidogrel", "esomeprazole"], level: "warning", ar: "تداخل مهم: قد يقلل فعالية الكلوبيدوغريل.", en: "Moderate-Major: May reduce clopidogrel effect." },
+      { pair: ["furosemide", "digoxin"], level: "warning", ar: "تداخل مهم: نقص البوتاسيوم يزيد سمية الديجوكسين.", en: "Important: Hypokalemia raises digoxin toxicity." },
+      { pair: ["spironolactone", "enalapril"], level: "warning", ar: "مراقبة البوتاسيوم: خطر ارتفاع بوتاسيوم الدم.", en: "Monitor K+: Hyperkalemia risk." },
+      { pair: ["methotrexate", "ibuprofen"], level: "danger", ar: "تداخل خطير: يرفع سمية الميثوتريكسات.", en: "Major: Increases methotrexate toxicity." }
+    ];
+
+    window.checkShifaInteraction = function (drugA, drugB, lang = "ar") {
+      const a = `${drugA[0] || ""} ${drugA[1] || ""}`.toLowerCase();
+      const b = `${drugB[0] || ""} ${drugB[1] || ""}`.toLowerCase();
+      const hit = (window.SHIFA_INTERACTIONS || []).find(item =>
+        (a.includes(item.pair[0]) && b.includes(item.pair[1])) ||
+        (a.includes(item.pair[1]) && b.includes(item.pair[0]))
+      );
+      if (!hit) {
+        return {
+          level: "safe",
+          text: lang === "ar" ? "لا يوجد تداخل حرج مسجل في القاعدة السريعة." : "No critical interaction in quick list."
+        };
+      }
+      return { level: hit.level, text: lang === "ar" ? hit.ar : hit.en };
+    };
+
+    const i18n = {
+      ar: {
+        brandTitle: "شفاء | Shifa - الدليل الدوائي", brandSub: "مرجع دوائي ثنائي اللغة",
+        navHome: "الرئيسية", navSearch: "بحث", navCats: "التصنيفات",
+        navInter: "التداخلات", navTools: "الأدوات", navFav: "المحفوظات",
+        navDrugsFull: "البحث والأدوية", navCatsFull: "التصنيفات",
+        navInterFull: "فاحص التداخلات الدوائية", navToolsFull: "الأدوات السريرية", navFavFull: "المحفوظات",
+        toolPed: "حاسبة جرعات الأطفال", toolComp: "المقارنة والبدائل",
+        heroTitle1: "شفاء", heroTitle2: "الدليل الدوائي",
+        heroDesc: "مرجع دوائي سريع باللغتين العربية والإنجليزية للصيادلة والطلاب: بحث فوري، تصنيفات علاجية، مقارنة البدائل، حاسبة جرعات الأطفال، وفحص التداخلات الدوائية.",
+        searchPlaceholder: "ابحث بالاسم التجاري أو العلمي...", searchBtn: "بحث",
+        statDrugsLabel: "دواءً مسجلاً",
+        qDrugsTitle: "البحث والأدوية", qDrugsDesc: "استعرض جميع الأدوية مع الجرعة والآلية والترياق.",
+        qCatsTitle: "التصنيفات المربعة", qCatsDesc: "9 مجموعات علاجية بأشكال صيدلانية واضحة.",
+        qCompTitle: "المقارنة والبدائل", qCompDesc: "قارن بين دواءين جنباً إلى جنب.",
+        qPedTitle: "حاسبة جرعات الأطفال", qPedDesc: "احسب الجرعة حسب الوزن والعمر والتركيز.",
+        allCats: "جميع التصنيفات", compDrug1: "الدواء الأول", compDrug2: "الدواء الثاني",
+        pedDrug: "الدواء", pedWeight: "وزن الطفل (كغم)", pedAge: "عمر الطفل (بالأشهر)", pedConc: "تركيز الشراب", pedCalcBtn: "احسب الجرعة",
+        pedDisclaimer: "⚠️ هذه الحاسبة للإرشاد التعليمي فقط. يُرجى دائماً التحقق من الطبيب المختص أو النشرة الداخلية.",
+        interDrug1: "الدواء الأول", interDrug2: "الدواء الثاني", interCheckBtn: "فحص التداخل",
+        footerNote: "شفاء — الدليل الدوائي المرجعي للطلاب والصيادلة", creditText: "عمل الطالبة سجى الهدايات",
+        emptyDrugs: "لا توجد أدوية مطابقة.", emptyFav: "لم تقم بحفظ أي دواء بعد.",
+        lblSci: "الاسم العلمي", lblCat: "التصنيف", lblDose: "الجرعة", lblMech: "آلية العمل", lblInter: "التداخلات", lblAntidote: "الترياق", lblAlts: "بدائل من نفس المجموعة",
+        drugsCount: "دواء", noAntidote: "لا يوجد ترياق نوعي (رعاية داعمة)"
+      },
+      en: {
+        brandTitle: "Shifa | شفاء - Drug Guide", brandSub: "Bilingual Drug Reference",
+        navHome: "Home", navSearch: "Search", navCats: "Categories",
+        navInter: "Interactions", navTools: "Tools", navFav: "Saved",
+        navDrugsFull: "Search & Drugs", navCatsFull: "Categories",
+        navInterFull: "Drug Interactions Checker", navToolsFull: "Clinical Tools", navFavFull: "Saved Medications",
+        toolPed: "Pediatric Calculator", toolComp: "Compare & Alternatives",
+        heroTitle1: "Shifa", heroTitle2: "Drug Guide",
+        heroDesc: "Bilingual drug reference for pharmacists and students: instant search, square categories, comparisons, pediatric calculator, and interaction checker.",
+        searchPlaceholder: "Search by brand or generic name...", searchBtn: "Search",
+        statDrugsLabel: "Registered Drugs",
+        qDrugsTitle: "Search & Drugs", qDrugsDesc: "Browse all medications with dosing, mechanism, and antidotes.",
+        qCatsTitle: "Category Grid", qCatsDesc: "9 therapeutic groups with dosage-form graphics.",
+        qCompTitle: "Compare & Alternatives", qCompDesc: "Compare two drugs side by side.",
+        qPedTitle: "Pediatric Calculator", qPedDesc: "Calculate dose by weight, age, and concentration.",
+        allCats: "All Categories", compDrug1: "First Drug", compDrug2: "Second Drug",
+        pedDrug: "Medication", pedWeight: "Child Weight (kg)", pedAge: "Child Age (months)", pedConc: "Syrup Concentration", pedCalcBtn: "Calculate Dose",
+        pedDisclaimer: "⚠️ For educational guidance only. Verify with a physician or official package insert.",
+        interDrug1: "First Drug", interDrug2: "Second Drug", interCheckBtn: "Check Interaction",
+        footerNote: "Shifa — Drug Reference Guide for Students & Pharmacists", creditText: "Prepared by student Saja Al-Hidayat",
+        emptyDrugs: "No matching medications.", emptyFav: "No saved medications yet.",
+        lblSci: "Generic Name", lblCat: "Category", lblDose: "Dosage", lblMech: "Mechanism", lblInter: "Interactions", lblAntidote: "Antidote", lblAlts: "Alternatives in same category",
+        drugsCount: "drugs", noAntidote: "No specific antidote (supportive care)"
+      }
+    };
+
+    const categories = [
+      { id: "anticoag", icon: "🩸", ar: "المميعات ومضادات التخثر", en: "Anticoagulants & Antiplatelets" },
+      { id: "cardio", icon: "❤️", ar: "القلب والضغط والدهون", en: "Cardiovascular & Lipids" },
+      { id: "diabetes", icon: "🍬", ar: "السكري والغدد والهرمونات", en: "Diabetes & Endocrinology" },
+      { id: "gi", icon: "🫃", ar: "الجهاز الهضمي والكبد", en: "Gastrointestinal & Hepatic" },
+      { id: "antiinfect", icon: "🦠", ar: "المضادات الحيوية والعدوى", en: "Anti-Infectives" },
+      { id: "pain", icon: "⚡", ar: "المسكنات والمفاصل والنقرس", en: "Analgesics, Rheum & Gout" },
+      { id: "cns", icon: "🧠", ar: "الأعصاب والنفسية والدوار", en: "CNS & Neurology" },
+      { id: "vitamins", icon: "☀️", ar: "الفيتامينات والمعادن والتغذية", en: "Vitamins, Minerals & Nutrition" },
+      { id: "onco", icon: "🛡️", ar: "المناعة والأورام وأخرى", en: "Immunology, Oncology & Misc" }
+    ];
+
+    const drugs = (window.SHIFA_DRUGS || []).map((d, i) => ({
+      id: i + 1, name: d[0], sci: d[1], cat: d[2], form: d[3] || "tab",
+      dose: d[4] || "حسب الوصفة", mech: d[5] || "—", inter: d[6] || "—", antidote: d[7] || "",
+      imageUrl: d[8] || ""
+    }));
+
+    let lang = "ar", favs = [];
+    try { favs = JSON.parse(localStorage.getItem("shifa_favs") || "[]"); } catch { favs = []; }
+
+    const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    const getCatName = id => (categories.find(c => c.id === id) || { [lang]: id })[lang];
+
+    function dosageBadgeHTML(d) {
+      if (d.imageUrl) {
+        return `<span class="drug-badge"><img src="${esc(d.imageUrl)}" alt="${esc(d.name)}" onerror="this.parentElement.innerHTML=formSVG('${esc(d.form)}')"></span>`;
+      }
+      return `<span class="drug-badge">${formSVG(d.form)}</span>`;
+    }
+
+    function formSVG(form) {
+      const map = {
+        tab: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><ellipse cx="12" cy="12" rx="8" ry="5" stroke="#38bdf8" stroke-width="2" fill="rgba(59,130,246,0.2)"/></svg>',
+        cap: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="4" y="8" width="16" height="8" rx="4" stroke="#38bdf8" stroke-width="2" fill="rgba(59,130,246,0.2)"/><line x1="12" y1="8" x2="12" y2="16" stroke="#fff" stroke-width="2"/></svg>',
+        inj: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="7" y="5" width="10" height="14" rx="2" stroke="#38bdf8" stroke-width="2" fill="rgba(59,130,246,0.2)"/><path d="M12 2V5M10 10H14" stroke="#fff" stroke-width="2"/></svg>',
+        syr: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="7" y="7" width="10" height="13" rx="2" stroke="#38bdf8" stroke-width="2" fill="rgba(59,130,246,0.2)"/><rect x="9" y="3" width="6" height="4" rx="1" stroke="#fff" stroke-width="1.8"/></svg>'
+      };
+      return map[form] || map.tab;
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+      document.querySelectorAll(".bottom-nav .tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+      document.getElementById("sec-" + tab).classList.add("active");
+      if (tab === "drugs") renderDrugs();
+      if (tab === "categories") renderCategories();
+      if (tab === "favorites") renderFavorites();
+      if (tab === "tools") renderCompare();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openTool(tool) {
+      switchTab("tools");
+      const isPed = tool === "pediatric";
+      document.getElementById("tool-pediatric").style.display = isPed ? "block" : "none";
+      document.getElementById("tool-compare").style.display = isPed ? "none" : "block";
+      document.getElementById("btnToolPed").classList.toggle("active", isPed);
+      document.getElementById("btnToolComp").classList.toggle("active", !isPed);
+      if (!isPed) renderCompare();
+    }
+
+    function goHomeSearch() {
+      document.getElementById("drugSearch").value = document.getElementById("homeSearch").value.trim();
+      switchTab("drugs");
+    }
+
+    function toggleLang() {
+      lang = lang === "ar" ? "en" : "ar";
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+      document.getElementById("langBtn").textContent = lang === "ar" ? "EN" : "AR";
+      applyI18n();
+      populateSelects(true);
+      renderCategories();
+      renderDrugs();
+      renderFavorites();
+      renderCompare();
+      updatePedConc();
+    }
+
+    function applyI18n() {
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const k = el.dataset.i18n;
+        if (i18n[lang][k]) el.textContent = i18n[lang][k];
+      });
+      document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+        const k = el.dataset.i18nPlaceholder;
+        if (i18n[lang][k]) el.placeholder = i18n[lang][k];
+      });
+      document.getElementById("statDrugs").textContent = drugs.length;
+    }
+
+    function populateSelects(preserve = false) {
+      const catSel = document.getElementById("catFilter");
+      const prevCat = preserve ? catSel.value : "all";
+      catSel.innerHTML = `<option value="all">${esc(i18n[lang].allCats)}</option>` +
+        categories.map(c => `<option value="${c.id}">${esc(c.icon + " " + c[lang])}</option>`).join("");
+      catSel.value = prevCat || "all";
+
+      const opts = drugs.map(d => `<option value="${d.id}">${esc(d.name)} (${esc(d.sci)})</option>`).join("");
+      ["compA", "compB", "interA", "interB"].forEach(id => {
+        const el = document.getElementById(id);
+        const prev = preserve ? el.value : "";
+        el.innerHTML = opts;
+        if (prev) el.value = prev;
+      });
+      if (!preserve && drugs.length > 1) document.getElementById("compB").selectedIndex = 1;
+    }
+
+    function renderCategories() {
+      document.getElementById("catGrid").innerHTML = categories.map(c => {
+        const count = drugs.filter(d => d.cat === c.id).length;
+        return `<div class="cat-square" onclick="openCategory('${c.id}')">
+          <div class="cat-icon">${c.icon}</div>
+          <div class="cat-name">${esc(c[lang])}</div>
+          <div class="cat-count">${count} ${esc(i18n[lang].drugsCount)}</div>
+        </div>`;
+      }).join("");
+    }
+
+    function openCategory(id) {
+      document.getElementById("catFilter").value = id;
+      document.getElementById("drugSearch").value = "";
+      switchTab("drugs");
+    }
+
+    function drugCardHTML(d) {
+      const saved = favs.includes(d.id);
+      return `<div class="drug-card" onclick="openModal(${d.id})">
+        <button class="fav-toggle ${saved ? "saved" : ""}" onclick="event.stopPropagation();toggleFav(${d.id})" aria-label="Save">★</button>
+        <div class="drug-head">${dosageBadgeHTML(d)}<div class="drug-name">${esc(d.name)}</div></div>
+        <div class="drug-sci">${esc(d.sci)}</div>
+        <span class="drug-tag">${esc(getCatName(d.cat))}</span>
+      </div>`;
+    }
+
+    function renderDrugs() {
+      const q = document.getElementById("drugSearch").value.trim().toLowerCase();
+      const cat = document.getElementById("catFilter").value;
+      const list = drugs.filter(d =>
+        (cat === "all" || d.cat === cat) &&
+        (!q || (d.name + d.sci + d.dose + d.mech + JSON.stringify(window.getShifaExtraNotes(d) || {})).toLowerCase().includes(q))
+      );
+      document.getElementById("drugsCountBadge").textContent = `${list.length} ${i18n[lang].drugsCount}`;
+      document.getElementById("drugsGrid").innerHTML = list.length
+        ? list.map(drugCardHTML).join("")
+        : `<div class="empty">${esc(i18n[lang].emptyDrugs)}</div>`;
+    }
+
+    function renderFavorites() {
+      const list = drugs.filter(d => favs.includes(d.id));
+      document.getElementById("favGrid").innerHTML = list.length
+        ? list.map(drugCardHTML).join("")
+        : `<div class="empty">${esc(i18n[lang].emptyFav)}</div>`;
+    }
+
+    function toggleFav(id) {
+      favs = favs.includes(id) ? favs.filter(x => x !== id) : [...favs, id];
+      try { localStorage.setItem("shifa_favs", JSON.stringify(favs)); } catch {}
+      renderDrugs();
+      renderFavorites();
+    }
+
+    function openModal(id) {
+      const d = drugs.find(x => x.id === id);
+      if (!d) return;
+      const alts = drugs.filter(x => x.cat === d.cat && x.id !== d.id).slice(0, 6);
+      const ant = d.antidote && d.antidote !== "—" ? d.antidote : i18n[lang].noAntidote;
+      document.getElementById("modalContent").innerHTML = `
+        <div class="drug-head">${dosageBadgeHTML(d)}<h2>${esc(d.name)}</h2></div>
+        <div style="color:var(--accent);margin-bottom:10px;">${esc(d.sci)}</div>
+        <div class="detail-item"><strong>${esc(i18n[lang].lblCat)}</strong>${esc(getCatName(d.cat))}</div>
+        <div class="detail-item"><strong>${esc(i18n[lang].lblDose)}</strong>${esc(d.dose)}</div>
+        <div class="detail-item"><strong>${esc(i18n[lang].lblMech)}</strong>${esc(d.mech)}</div>
+        <div class="detail-item"><strong>${esc(i18n[lang].lblInter)}</strong>${esc(d.inter)}</div>
+        <div class="detail-item"><strong>${esc(i18n[lang].lblAntidote)}</strong>${esc(ant)}</div>
+        ${alts.length ? `<div class="detail-item"><strong>${esc(i18n[lang].lblAlts)}</strong>${alts.map(a => `<span class="chip" onclick="openModal(${a.id})">${esc(a.name)}</span>`).join("")}</div>` : ""}
+        ${(() => {
+          const ex = window.getShifaExtraNotes(d);
+          if (!ex || !ex.fields) return "";
+          const rows = Object.entries(ex.fields)
+            .map(([k, v]) => `<div style="margin-top:6px;"><span style="color:#93c5fd;font-weight:700;">${esc(k)}:</span> ${esc(v)}</div>`)
+            .join("");
+          return `<div class="detail-item" style="border-color:rgba(56,189,248,0.45);background:rgba(15,23,42,0.85);"><strong>${lang === "ar" ? "نقاط إضافية (الملف السريري الموسّع)" : "Additional Clinical Notes"}</strong>${rows}</div>`;
+        })()}`
+      `;
+      document.getElementById("drugModal").classList.add("open");
+    }
+
+    function closeModal() { document.getElementById("drugModal").classList.remove("open"); }
+
+    function renderCompare() {
+      const a = drugs.find(x => x.id == document.getElementById("compA").value);
+      const b = drugs.find(x => x.id == document.getElementById("compB").value);
+      if (!a || !b) return;
+      const box = d => `<div class="compare-box">
+        <h3>${esc(d.name)}</h3>
+        <div class="compare-row"><strong>${esc(i18n[lang].lblSci)}</strong>${esc(d.sci)}</div>
+        <div class="compare-row"><strong>${esc(i18n[lang].lblCat)}</strong>${esc(getCatName(d.cat))}</div>
+        <div class="compare-row"><strong>${esc(i18n[lang].lblDose)}</strong>${esc(d.dose)}</div>
+        <div class="compare-row"><strong>${esc(i18n[lang].lblMech)}</strong>${esc(d.mech)}</div>
+        <div class="compare-row"><strong>${esc(i18n[lang].lblInter)}</strong>${esc(d.inter)}</div>
+        <div class="compare-row"><strong>${esc(i18n[lang].lblAntidote)}</strong>${esc(d.antidote || i18n[lang].noAntidote)}</div>
+      </div>`;
+      document.getElementById("compareResult").innerHTML = `<div class="compare-grid">${box(a)}${box(b)}</div>`;
+    }
+
+    const pedData = {
+      paracetamol: { concs: [{ label: "120 mg / 5 ml", mg: 120, ml: 5 }, { label: "250 mg / 5 ml", mg: 250, ml: 5 }], mgKg: 15, maxDailyMg: 4000, freqAr: "كل 4–6 ساعات", freqEn: "Every 4–6 hrs" },
+      ibuprofen: { concs: [{ label: "100 mg / 5 ml", mg: 100, ml: 5 }], mgKg: 10, maxDailyMg: 1200, freqAr: "كل 6–8 ساعات", freqEn: "Every 6–8 hrs" },
+      amoxicillin: { concs: [{ label: "125 mg / 5 ml", mg: 125, ml: 5 }, { label: "250 mg / 5 ml", mg: 250, ml: 5 }], mgKg: 15, maxDailyMg: 3000, freqAr: "كل 8 ساعات", freqEn: "Every 8 hrs" },
+      azithromycin: { concs: [{ label: "200 mg / 5 ml", mg: 200, ml: 5 }], mgKg: 10, maxDailyMg: 500, freqAr: "مرة يومياً", freqEn: "Once daily" },
+      cefuroxime: { concs: [{ label: "125 mg / 5 ml", mg: 125, ml: 5 }], mgKg: 10, maxDailyMg: 1000, freqAr: "كل 12 ساعة", freqEn: "Every 12 hrs" }
+    };
+
+    function updatePedConc() {
+      const d = pedData[document.getElementById("pedDrug").value] || pedData.paracetamol;
+      document.getElementById("pedConc").innerHTML = d.concs.map((c, i) => `<option value="${i}">${esc(c.label)}</option>`).join("");
+    }
+
+    function calcPediatric() {
+      const w = parseFloat(document.getElementById("pedWeight").value);
+      const d = pedData[document.getElementById("pedDrug").value] || pedData.paracetamol;
+      const c = d.concs[parseInt(document.getElementById("pedConc").value, 10) || 0] || d.concs[0];
+      if (!Number.isFinite(w) || w <= 0) {
+        document.getElementById("pedResult").innerHTML = `<div class="alert alert-danger">${lang === "ar" ? "أدخل وزناً صحيحاً" : "Enter valid weight"}</div>`;
+        return;
+      }
+      const mg = +(w * d.mgKg).toFixed(1);
+      const ml = +((mg * c.ml) / c.mg).toFixed(1);
+      document.getElementById("pedResult").innerHTML = `<div class="result-box"><b>${ml} ml (${mg} mg)</b><div>${lang === "ar" ? d.freqAr : d.freqEn}</div><small>Max daily: ${d.maxDailyMg} mg</small></div>`;
+    }
+
+    function checkInteraction() {
+      const a = drugs.find(x => x.id == document.getElementById("interA").value);
+      const b = drugs.find(x => x.id == document.getElementById("interB").value);
+      const res = document.getElementById("interResult");
+      if (!a || !b || a.id === b.id) {
+        res.innerHTML = `<div class="alert alert-warning">${lang === "ar" ? "اختر دواءين مختلفين" : "Select two different drugs"}</div>`;
+        return;
+      }
+      const hit = window.checkShifaInteraction([a.name, a.sci], [b.name, b.sci], lang);
+      const cls = hit.level === "danger" ? "alert-danger" : hit.level === "warning" ? "alert-warning" : "alert-success";
+      res.innerHTML = `<div class="alert ${cls}"><b>${esc(a.name)} + ${esc(b.name)}:</b> ${esc(hit.text)}</div>`;
+    }
+
+    applyI18n();
+    populateSelects(false);
+    updatePedConc();
+    renderCategories();
+    renderDrugs();
+  </script>
+</body>
+</html>
